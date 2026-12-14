@@ -67,6 +67,6 @@ output "dashboard_url" {
 }
 
 # ── PHASE 7 ──
-# output "github_actions_role_arn" {
-#   value = module.cicd.role_arn
-# }
+output "github_actions_role_arn" {
+  value = module.cicd.role_arn
+}

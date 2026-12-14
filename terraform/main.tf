@@ -108,16 +108,16 @@ module "monitoring" {
 }
 
 # ── PHASE 7: CI/CD (IAM role that GitHub Actions assumes through OIDC) ──
-# module "cicd" {
-#   source = "./modules/cicd"
-#
-#   project              = var.project
-#   github_repo          = var.github_repo
-#   create_oidc_provider = var.create_github_oidc_provider
-#   ecr_repository_arn   = module.registry.repository_arn
-#   ecs_service_arn      = module.app.service_arn
-#   execution_role_arn   = module.app.execution_role_arn
-#   task_role_arn        = module.app.task_role_arn
-#   web_bucket_arn       = module.storage.web_bucket_arn
-#   distribution_arn     = module.edge.distribution_arn
-# }
+module "cicd" {
+  source = "./modules/cicd"
+
+  project              = var.project
+  github_repo          = var.github_repo
+  create_oidc_provider = var.create_github_oidc_provider
+  ecr_repository_arn   = module.registry.repository_arn
+  ecs_service_arn      = module.app.service_arn
+  execution_role_arn   = module.app.execution_role_arn
+  task_role_arn        = module.app.task_role_arn
+  web_bucket_arn       = module.storage.web_bucket_arn
+  distribution_arn     = module.edge.distribution_arn
+}
