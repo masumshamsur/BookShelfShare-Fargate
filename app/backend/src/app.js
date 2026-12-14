@@ -27,7 +27,7 @@ app.use((req, res, next) => {
 // ALB health check. Deliberately does NOT touch the database: if RDS has a hiccup,
 // we do not want ECS to start replacing healthy tasks.
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', instance: process.env.HOSTNAME || 'local' });
+  res.json({ status: 'ok, v2', instance: process.env.HOSTNAME || 'local' });
 });
 
 // Deeper check you can call by hand: is the database reachable?
