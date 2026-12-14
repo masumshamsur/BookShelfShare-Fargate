@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1372" font-family="Helvetica, Arial, sans-serif">
+  <title>Where BookShelfShare on Fargate needs IAM</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <marker id="r2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
+    <marker id="g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9d5b"/></marker>
+    <marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    </style>
+<symbol id="i-ecs" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#ed7100" d="M0 0h64v64H0z"/><path fill="#fff" d="m50 36.382-6-3V25a1 1 0 0 0-.515-.874L35 19.412V12.75l15 8.822zm1.507-16.244-17-10a1.001 1.001 0 0 0-1.507.863v9c0 .362.197.697.515.873L42 25.588V34c0 .38.214.725.553.895l8 4a1 1 0 0 0 .972-.044c.295-.183.475-.504.475-.85V21c0-.355-.188-.683-.493-.863M32 51.828 15 41.439V21.554l14-8.75v6.642l-7.53 4.706A1 1 0 0 0 21 25v13a1 1 0 0 0 .485.857l10 6a1 1 0 0 0 .994.021l10.509-5.732 5.047 2.883zm18.496-10.696-7-4a1 1 0 0 0-.975-.01l-10.498 5.726L23 37.434v-11.88l7.53-4.706A1 1 0 0 0 31 20v-9a1 1 0 0 0-1.53-.847l-16 10A1 1 0 0 0 13 21v21c0 .348.182.671.479.854l18 11a1 1 0 0 0 1.042 0l18-11a1 1 0 0 0-.025-1.722"/></g></symbol>
+<symbol id="i-ecr" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#ed7100" d="M0 0h64v64H0z"/><path fill="#fff" d="M30.726 29.922c-.447.26-.726.745-.726 1.263v20.35l-15-8.677V23.01l17.172-9.933 14.916 7.38zm18.978-9.502c0-.518-.278-1-.783-1.288l-16.042-7.936a1.45 1.45 0 0 0-1.451-.002l-17.699 10.24c-.449.259-.729.743-.729 1.263v20.476c0 .518.279 1.001.728 1.262l16.088 9.306a1.45 1.45 0 0 0 1.456.001c.449-.259.728-.743.728-1.263v-20.98l16.978-9.821c.448-.259.726-.74.726-1.258M50 42.941l-12.996 8.592V44.41l6.599-4.994c.25-.19.397-.486.397-.8V30.48l6-3.474zm1.273-18.142a1.45 1.45 0 0 0-1.456 0l-6.938 4.014c-.24.13-.879.475-.879 1.217v8.087l-6.337 4.796a1.47 1.47 0 0 0-.659 1.221v8.412c0 .52.28 1.004.729 1.264.218.125.462.19.712.19.264 0 .537-.072.794-.222l14.036-9.28c.447-.26.725-.744.725-1.262V26.063c0-.52-.279-1.004-.727-1.264"/></g></symbol>
+<symbol id="i-cw" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#e7157b" d="M0 0h64v64H0z"/><path fill="#fff" d="M42.184 39.381a4.095 4.095 0 0 0-8.189 0 4.095 4.095 0 0 0 8.189 0m2 0c0 3.353-2.734 6.081-6.095 6.081s-6.094-2.728-6.094-6.08c0-3.354 2.734-6.082 6.094-6.082s6.095 2.728 6.095 6.081m6.559 10.235-4.897-4.4a10 10 0 0 1-1.061 1.19l4.886 4.397a.806.806 0 0 0 1.131-.059.8.8 0 0 0-.059-1.128m-12.654-2.524c4.262 0 7.729-3.46 7.729-7.71 0-4.252-3.467-7.711-7.729-7.711-4.26 0-7.727 3.459-7.727 7.71s3.467 7.71 7.727 7.71m13.992 1.042a2.796 2.796 0 0 1 .207 3.946c-.553.61-1.317.92-2.083.92a2.8 2.8 0 0 1-1.872-.713l-5.161-4.646a9.67 9.67 0 0 1-5.083 1.446c-5.364 0-9.727-4.354-9.727-9.706s4.363-9.706 9.727-9.706c5.365 0 9.729 4.354 9.729 9.706a9.6 9.6 0 0 1-.921 4.095zM17.697 23.538c0 .401.023.8.07 1.185a.997.997 0 0 1-.806 1.101C15.084 26.308 12 27.772 12 32.157c0 3.323 1.836 5.157 3.377 6.11.672.423 1.263.638 1.761.643h8.989v1.996h-9c-.884-.01-1.827-.329-2.81-.947C12.708 38.964 10 36.62 10 32.157c0-5.27 3.526-7.293 5.71-8.04a14 14 0 0 1-.013-.579c0-4.378 2.976-8.916 6.924-10.56 4.611-1.927 9.498-.971 13.066 2.556 1.047 1.033 1.917 2.274 2.598 3.702a5.3 5.3 0 0 1 3.174-1.061c2.415 0 5.128 1.793 5.663 5.715C50.58 24.722 54 27.278 54 32.217c0 2.89-1.136 5.24-3.287 6.792l-1.172-1.616C51.173 36.214 52 34.473 52 32.217c0-4.978-4.189-6.217-5.99-6.519a.996.996 0 0 1-.824-1.127c-.255-3.04-2.045-4.401-3.727-4.401-1.057 0-2.05.516-2.725 1.416a.999.999 0 0 1-1.741-.26c-.634-1.752-1.547-3.223-2.712-4.375-1.43-1.411-5.348-4.444-10.89-2.132-3.193 1.33-5.694 5.16-5.694 8.72"/></g></symbol>
+<symbol id="i-secrets" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="13" y="22" width="22" height="16" rx="2"/><path d="M18 22v-5a6 6 0 0 1 12 0v5M24 30v4"/></g><circle cx="24" cy="29" r="2.2" fill="#fff"/></symbol>
+<symbol id="i-container" viewBox="0 0 48 48"><path fill="#ed7100" fill-rule="evenodd" d="M38.725 33.735h2V14.497h-2zm-5.246 0h2V14.497h-2zm-5.247 0h2V14.497h-2zm-5.246 0h2V14.497h-2zm-5.247 0h2V14.497h-2zm-5.246 0h2V14.497h-2zm-5.247 0h2V14.497h-2zm-3.247 2.497h39.973V12H3.999zM44.972 10H3a1 1 0 0 0-1 1v26.233a1 1 0 0 0 1 1h41.972a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1"/></symbol>
+<symbol id="i-s3" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#7AA116"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="14" rx="12" ry="4"/><path d="M12 14l3 21c0 2 4 3.5 9 3.5s9-1.5 9-3.5l3-21"/></g></symbol>
+<symbol id="i-ghactions" viewBox="0 0 24 24"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></symbol>
+<symbol id="i-users" viewBox="0 0 48 48"><path fill="#242f3e" fill-rule="evenodd" d="M28.639 9.286c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.51 1.293 4.728 3.256 6.039a11.9 11.9 0 0 0-3.546 2.1l1.303 1.518A9.77 9.77 0 0 1 34 16.572c1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967H34v2h11a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666M8.639 9.286C8.639 6.371 11.052 4 14.019 4s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286M14 26H4.046C4.53 20.717 8.81 16.572 14 16.572c1.802 0 3.569.505 5.109 1.461.432.269.849.575 1.24.91l1.303-1.517a11.71 11.71 0 0 0-3.524-2.093c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C5.302 17.071 2 21.638 2 27a1 1 0 0 0 1 1h11zm.046 18c.484-5.283 4.764-9.428 9.954-9.428 1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967zm4.593-16.714c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C15.302 35.071 12 39.638 12 45a1 1 0 0 0 1 1h22a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666"/></symbol>
+  </defs>
+  <rect width="1400" height="1372" fill="#fff"/>
+  <text x="700" y="50" text-anchor="middle" font-size="28" font-weight="700" fill="#111">Where BookShelfShare on Fargate needs IAM, and why</text>
+  <text x="700" y="80" text-anchor="middle" font-size="15" fill="#555">Four situations. Each one exists because something must call an AWS API.</text>
+  <rect x="30" y="110" width="1340" height="262" rx="10" fill="#fff" stroke="#f2c299" stroke-width="1.5"/>
+  <rect x="30" y="110" width="1340" height="38" rx="10" fill="#fdf1e6" stroke="#f2c299" stroke-width="1.5"/>
+  <text x="50" y="135" font-size="16" font-weight="700" fill="#c25700">Situation 1 · ECS starts the task: pull the image, write logs, inject the DB password</text>
+  <text x="1350" y="135" font-size="13" font-weight="700" fill="#c25700" text-anchor="end">TASK EXECUTION ROLE (USED BY ECS)</text>
+  <path d="M950 162 V358" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="970" y="176" font-size="12" font-weight="700" fill="#555">WHY?</text>
+  <text x="970" y="196" font-size="13" fill="#222">ECS must call AWS in YOUR account before your</text>
+  <text x="970" y="215" font-size="13" fill="#222">code even runs: pull the private image, create</text>
+  <text x="970" y="234" font-size="13" fill="#222">the log stream, read the DB password.</text>
+  <text x="970" y="263" font-size="12" font-weight="700" fill="#d64545">WITHOUT IT</text>
+  <text x="970" y="283" font-size="12" fill="#a12a2a" font-family="Menlo, Consolas, monospace">ResourceInitializationError:</text>
+  <text x="970" y="300" font-size="12" fill="#a12a2a" font-family="Menlo, Consolas, monospace">unable to retrieve secret … (task never starts)</text>
+  <text x="970" y="327" font-size="12" font-weight="700" fill="#555">CODE</text>
+  <text x="970" y="347" font-size="12" fill="#2f6fe0" font-family="Menlo, Consolas, monospace">terraform/modules/app/iam.tf</text>
+  <use href="#i-ecs" x="86" y="231" width="48" height="48"/>
+  <text x="110" y="302" font-size="13" font-weight="700" fill="#222" text-anchor="middle">ECS agent</text>
+  <text x="110" y="317" font-size="11" fill="#555" text-anchor="middle">(Fargate, not your code)</text>
+  <path d="M136 238 H326" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <text x="232" y="228" font-size="12" font-weight="700" fill="#c25700" text-anchor="middle">① assume role</text>
+  <text x="232" y="250" font-size="11" fill="#555" text-anchor="middle">(trust: ecs-tasks)</text>
+  <path d="M328 278 H138" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <text x="232" y="296" font-size="12" font-weight="700" fill="#c25700" text-anchor="middle">② temporary keys</text>
+  <text x="232" y="311" font-size="11" fill="#555" text-anchor="middle">used only by ECS</text>
+  <rect x="330" y="172" width="260" height="150" rx="10" fill="#fff" stroke="#d64545" stroke-width="1.8"/>
+  <path d="M330 182 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v24 h-260 z" fill="#d64545"/>
+  <text x="342" y="194" font-size="12" font-weight="700" fill="#fff" font-family="Menlo, Consolas, monospace">IAM ROLE  task-execution</text>
+  <text x="342" y="226" font-size="12" font-weight="700" fill="#d64545">Trust:</text>
+  <text x="390" y="226" font-size="12" fill="#333">ecs-tasks.amazonaws.com</text>
+  <text x="342" y="254" font-size="12" font-weight="700" fill="#d64545">Can:</text>
+  <text x="390" y="254" font-size="12" fill="#333">pull OUR image (ECR)</text>
+  <text x="390" y="270" font-size="12" fill="#333">write OUR log group</text>
+  <text x="390" y="286" font-size="12" fill="#333">GetSecretValue (DB secret)</text>
+  <use href="#i-ecr" x="710" y="172" width="40" height="40"/>
+  <text x="758" y="190" font-size="13" font-weight="700" fill="#222">Amazon ECR</text>
+  <text x="758" y="206" font-size="11" fill="#555" font-family="Menlo, Consolas, monospace">BatchGetImage</text>
+  <path d="M592 247 C640 247 650 192 706 192" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <use href="#i-cw" x="710" y="237" width="40" height="40"/>
+  <text x="758" y="255" font-size="13" font-weight="700" fill="#222">CloudWatch Logs</text>
+  <text x="758" y="271" font-size="11" fill="#555" font-family="Menlo, Consolas, monospace">PutLogEvents</text>
+  <path d="M592 247 C640 247 650 257 706 257" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <use href="#i-secrets" x="710" y="302" width="40" height="40"/>
+  <text x="758" y="320" font-size="13" font-weight="700" fill="#222">Secrets Manager</text>
+  <text x="758" y="336" font-size="11" fill="#555" font-family="Menlo, Consolas, monospace">GetSecretValue</text>
+  <path d="M592 247 C640 247 650 322 706 322" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <text x="600" y="364" font-size="12" font-weight="700" fill="#c25700">③ done before the container starts</text>
+  <rect x="30" y="390" width="1340" height="262" rx="10" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+  <rect x="30" y="390" width="1340" height="38" rx="10" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+  <text x="50" y="415" font-size="16" font-weight="700" fill="#2f6fe0">Situation 2 · Your app code signs cover uploads</text>
+  <text x="1350" y="415" font-size="13" font-weight="700" fill="#2f6fe0" text-anchor="end">TASK ROLE (USED BY YOUR CODE)</text>
+  <path d="M950 442 V638" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="970" y="456" font-size="12" font-weight="700" fill="#555">WHY?</text>
+  <text x="970" y="476" font-size="13" fill="#222">The app signs S3 upload URLs, so it needs an</text>
+  <text x="970" y="495" font-size="13" fill="#222">identity. It gets its own role, apart from ECS:</text>
+  <text x="970" y="514" font-size="13" fill="#222">a hacked app could only upload covers.</text>
+  <text x="970" y="543" font-size="12" font-weight="700" fill="#d64545">WITHOUT IT</text>
+  <text x="970" y="563" font-size="12" fill="#a12a2a" font-family="Menlo, Consolas, monospace">AccessDenied when the browser PUTs the</text>
+  <text x="970" y="580" font-size="12" fill="#a12a2a" font-family="Menlo, Consolas, monospace">cover (presigned URL = task role rights)</text>
+  <text x="970" y="607" font-size="12" font-weight="700" fill="#555">CODE</text>
+  <text x="970" y="627" font-size="12" fill="#2f6fe0" font-family="Menlo, Consolas, monospace">terraform/modules/app/iam.tf</text>
+  <use href="#i-container" x="86" y="511" width="48" height="48"/>
+  <text x="110" y="582" font-size="13" font-weight="700" fill="#222" text-anchor="middle">api container</text>
+  <text x="110" y="597" font-size="11" fill="#555" text-anchor="middle">(your Node.js code)</text>
+  <path d="M136 518 H326" fill="none" stroke="#2f6fe0" stroke-width="1.8" marker-end="url(#b)"/>
+  <text x="232" y="508" font-size="12" font-weight="700" fill="#2f6fe0" text-anchor="middle">① AWS SDK asks ECS</text>
+  <text x="232" y="530" font-size="11" fill="#555" text-anchor="middle">(credentials endpoint)</text>
+  <path d="M328 558 H138" fill="none" stroke="#2f6fe0" stroke-width="1.8" marker-end="url(#b)"/>
+  <text x="232" y="576" font-size="12" font-weight="700" fill="#2f6fe0" text-anchor="middle">② temporary keys</text>
+  <text x="232" y="591" font-size="11" fill="#555" text-anchor="middle">rotated by ECS</text>
+  <rect x="330" y="452" width="260" height="150" rx="10" fill="#fff" stroke="#d64545" stroke-width="1.8"/>
+  <path d="M330 462 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v24 h-260 z" fill="#d64545"/>
+  <text x="342" y="474" font-size="12" font-weight="700" fill="#fff" font-family="Menlo, Consolas, monospace">IAM ROLE  task</text>
+  <text x="342" y="506" font-size="12" font-weight="700" fill="#d64545">Trust:</text>
+  <text x="390" y="506" font-size="12" fill="#333">ecs-tasks.amazonaws.com</text>
+  <text x="342" y="534" font-size="12" font-weight="700" fill="#d64545">Can:</text>
+  <text x="390" y="534" font-size="12" fill="#333">PutObject covers/*</text>
+  <text x="390" y="550" font-size="12" fill="#333">ssmmessages:* (ECS Exec)</text>
+  <text x="390" y="566" font-size="12" fill="#333">nothing else</text>
+  <use href="#i-s3" x="710" y="452" width="40" height="40"/>
+  <text x="758" y="470" font-size="13" font-weight="700" fill="#222">S3 web bucket</text>
+  <text x="758" y="486" font-size="11" fill="#555" font-family="Menlo, Consolas, monospace">PutObject covers/*</text>
+  <path d="M592 527 C640 527 650 472 706 472" fill="none" stroke="#2f6fe0" stroke-width="1.8" marker-end="url(#b)"/>
+  <g transform="translate(710,517)"><rect width="40" height="40" rx="4" fill="#232f3e"/><path d="M10 14l7 6-7 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 27h11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+  <text x="758" y="535" font-size="13" font-weight="700" fill="#222">ECS Exec shell</text>
+  <text x="758" y="551" font-size="11" fill="#555" font-family="Menlo, Consolas, monospace">ssmmessages:*</text>
+  <path d="M592 527 C640 527 650 537 706 537" fill="none" stroke="#2f6fe0" stroke-width="1.8" marker-end="url(#b)"/>
+  <use href="#i-secrets" x="710" y="582" width="40" height="40"/>
+  <text x="758" y="600" font-size="13" font-weight="700" fill="#222">Secrets Manager</text>
+  <text x="758" y="616" font-size="11" fill="#d64545" font-family="Menlo, Consolas, monospace">no permission: AccessDenied</text>
+  <path d="M592 527 C640 527 650 602 706 602" fill="none" stroke="#d64545" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#r2)"/>
+  <g stroke="#d64545" stroke-width="3" stroke-linecap="round"><path d="M655 569.5 l14 14 M669 569.5 l-14 14"/></g>
+  <text x="600" y="644" font-size="12" font-weight="700" fill="#2f6fe0">③ the app calls AWS with the task role’s keys</text>
+  <rect x="30" y="670" width="1340" height="262" rx="10" fill="#fff" stroke="#c9b5f5" stroke-width="1.5"/>
+  <rect x="30" y="670" width="1340" height="38" rx="10" fill="#f3edff" stroke="#c9b5f5" stroke-width="1.5"/>
+  <text x="50" y="695" font-size="16" font-weight="700" fill="#7c3aed">Situation 3 · GitHub Actions builds and deploys a new image</text>
+  <text x="1350" y="695" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="end">FEDERATED ROLE (OIDC) + PASSROLE</text>
+  <path d="M950 722 V918" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="970" y="736" font-size="12" font-weight="700" fill="#555">WHY?</text>
+  <text x="970" y="756" font-size="13" fill="#222">GitHub is outside AWS: OIDC gives each run 1-hour</text>
+  <text x="970" y="775" font-size="13" fill="#222">keys. PassRole: the new task definition HANDS two</text>
+  <text x="970" y="794" font-size="13" fill="#222">roles to ECS, so AWS checks you may give them.</text>
+  <text x="970" y="823" font-size="12" font-weight="700" fill="#d64545">WITHOUT IT</text>
+  <text x="970" y="843" font-size="12" fill="#a12a2a" font-family="Menlo, Consolas, monospace">not authorized to perform: iam:PassRole</text>
+  <text x="970" y="860" font-size="12" fill="#a12a2a" font-family="Menlo, Consolas, monospace">on resource: …role/bookshelf-ecs-task</text>
+  <text x="970" y="887" font-size="12" font-weight="700" fill="#555">CODE</text>
+  <text x="970" y="907" font-size="12" fill="#2f6fe0" font-family="Menlo, Consolas, monospace">terraform/modules/cicd/main.tf</text>
+  <use href="#i-ghactions" x="75" y="785" width="50" height="50"/>
+  <text x="100" y="856" font-size="13" font-weight="700" fill="#222" text-anchor="middle">GitHub Actions</text>
+  <text x="100" y="871" font-size="11" fill="#555" text-anchor="middle">(outside AWS)</text>
+  <g transform="translate(306,786)"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><circle cx="20" cy="22" r="7"/><path d="M25 27l10 10M31 33l3-3M28 30l3-3"/></g></g>
+  <text x="330" y="856" font-size="13" font-weight="700" fill="#222" text-anchor="middle">AWS STS</text>
+  <text x="330" y="871" font-size="11" fill="#555" text-anchor="middle">issues temporary keys</text>
+  <path d="M128 796 H304" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#p2)"/>
+  <text x="216" y="776" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">① signed OIDC token</text>
+  <text x="216" y="790" font-size="10" fill="#555" text-anchor="middle" font-family="Menlo, Consolas, monospace">repo:you/…-Fargate:main</text>
+  <path d="M304 826 H130" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#p2)"/>
+  <text x="216" y="842" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">③ temporary keys (1 hour)</text>
+  <rect x="420" y="722" width="250" height="172" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.8"/>
+  <path d="M420 732 a10 10 0 0 1 10 -10 h230 a10 10 0 0 1 10 10 v24 h-250 z" fill="#7c3aed"/>
+  <text x="432" y="744" font-size="12" font-weight="700" fill="#fff" font-family="Menlo, Consolas, monospace">IAM ROLE  github-deploy</text>
+  <text x="432" y="776" font-size="12" font-weight="700" fill="#7c3aed">Trust:</text>
+  <text x="480" y="776" font-size="12" fill="#333">GitHub OIDC provider</text>
+  <text x="480" y="792" font-size="12" fill="#333">only your repo, main</text>
+  <text x="432" y="820" font-size="12" font-weight="700" fill="#7c3aed">Can:</text>
+  <text x="480" y="820" font-size="12" fill="#333">push image (ECR)</text>
+  <text x="480" y="836" font-size="12" fill="#333">register task def</text>
+  <text x="480" y="852" font-size="12" fill="#333">update the service</text>
+  <text x="480" y="868" font-size="12" fill="#333">PassRole: 2 task roles</text>
+  <text x="480" y="884" font-size="12" fill="#333">sync S3, clear CDN</text>
+  <path d="M356 810 H416" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+  <text x="230" y="902" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">② token matches the trust policy?</text>
+  <rect x="700" y="722" width="240" height="172" rx="8" fill="#faf8ff" stroke="#d9cdf7" stroke-width="1.2"/>
+  <text x="714" y="746" font-size="11" fill="#ED7100" font-weight="400" font-family="Menlo, Consolas, monospace" xml-space="preserve">ecr: push bookshelf-ecs/api</text>
+  <text x="714" y="768" font-size="11" fill="#ED7100" font-weight="400" font-family="Menlo, Consolas, monospace" xml-space="preserve">ecs:RegisterTaskDefinition</text>
+  <text x="714" y="790" font-size="11" fill="#ED7100" font-weight="400" font-family="Menlo, Consolas, monospace" xml-space="preserve">ecs:UpdateService</text>
+  <text x="714" y="812" font-size="11" fill="#d64545" font-weight="700" font-family="Menlo, Consolas, monospace" xml-space="preserve">iam:PassRole →</text>
+  <text x="714" y="834" font-size="11" fill="#d64545" font-weight="700" font-family="Menlo, Consolas, monospace" xml-space="preserve">  task-execution + task</text>
+  <text x="714" y="856" font-size="11" fill="#d64545" font-weight="400" font-family="Menlo, Consolas, monospace" xml-space="preserve">  only to ecs-tasks</text>
+  <text x="714" y="878" font-size="11" fill="#7AA116" font-weight="400" font-family="Menlo, Consolas, monospace" xml-space="preserve">s3 sync · CreateInvalidation</text>
+  <path d="M100 878 V918 H820 V898" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#p2)"/>
+  <text x="560" y="913" font-size="12" font-weight="700" fill="#7c3aed">④ deploy, limited to what the role allows</text>
+  <g transform="translate(0,276)">
+  <rect x="30" y="674" width="1340" height="262" rx="10" fill="#fff" stroke="#b8d9a0" stroke-width="1.5"/>
+  <rect x="30" y="674" width="1340" height="38" rx="10" fill="#eef6e7" stroke="#b8d9a0" stroke-width="1.5"/>
+  <text x="50" y="699" font-size="16" font-weight="700" fill="#2e9d5b" text-anchor="start">Situation 4 · CloudFront reads the private S3 bucket</text>
+  <text x="1350" y="699" font-size="13" font-weight="700" fill="#2e9d5b" text-anchor="end">RESOURCE-BASED POLICY (NO ROLE)</text>
+  <path d="M950 726 V922" stroke="#e5e7eb" stroke-width="1.5"/>
+  <g transform="translate(86.0,760.0) scale(1.0)"><rect width="48" height="48" rx="4" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><circle cx="24" cy="24" r="13"/><ellipse cx="24" cy="24" rx="6" ry="13"/><path d="M11 24h26M13.5 17h21M13.5 31h21"/></g></g>
+  <text x="110" y="830" font-size="13" font-weight="700" fill="#222" text-anchor="middle">CloudFront</text>
+  <use href="#i-users" x="92.0" y="866.0" width="36" height="36"/>
+  <text x="140" y="888" font-size="12" font-weight="700" fill="#555" text-anchor="start">anyone else</text>
+  <g transform="translate(446.0,800.0) scale(1.0)"><rect width="48" height="48" rx="4" fill="#7AA116"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="14" rx="12" ry="4"/><path d="M12 14l3 21c0 2 4 3.5 9 3.5s9-1.5 9-3.5l3-21"/></g></g>
+  <text x="470" y="870" font-size="13" font-weight="700" fill="#222" text-anchor="middle">S3 web bucket</text>
+  <text x="470" y="885" font-size="11" font-weight="400" fill="#555" text-anchor="middle">(private)</text>
+  <path d="M136 784 H380 L444 814" fill="none" stroke="#2e9d5b" stroke-width="1.8" marker-end="url(#g2)"/>
+  <text x="270" y="774" font-size="12" font-weight="700" fill="#2e9d5b" text-anchor="middle">s3:GetObject, signed by CloudFront (OAC)</text>
+  <path d="M226 884 H380 L444 836" fill="none" stroke="#d64545" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#r2)"/>
+  <g stroke="#d64545" stroke-width="3"><path d="M302 876 l16 16 M318 876 l-16 16"/></g>
+  <text x="310" y="910" font-size="12" font-weight="700" fill="#d64545" text-anchor="middle">direct request → 403 AccessDenied</text>
+  <rect x="560" y="730" width="370" height="190" rx="8" fill="#fbfdf9" stroke="#b8d9a0" stroke-width="1.2"/>
+  <path d="M496 824 H558" stroke="#2e9d5b" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+  <text x="576" y="754" font-size="13" font-weight="700" fill="#2e9d5b" text-anchor="start">Bucket policy (attached to the bucket)</text>
+  <text x="576" y="780" font-size="11.5" font-family="Menlo, Consolas, monospace" fill="#333" xml:space="preserve">&quot;Effect&quot;:    &quot;Allow&quot;,</text>
+  <text x="576" y="799" font-size="11.5" font-family="Menlo, Consolas, monospace" fill="#333" xml:space="preserve">&quot;Principal&quot;: { &quot;Service&quot;:</text>
+  <text x="576" y="818" font-size="11.5" font-family="Menlo, Consolas, monospace" fill="#333" xml:space="preserve">              &quot;cloudfront.amazonaws.com&quot; },</text>
+  <text x="576" y="837" font-size="11.5" font-family="Menlo, Consolas, monospace" fill="#333" xml:space="preserve">&quot;Action&quot;:    &quot;s3:GetObject&quot;,</text>
+  <text x="576" y="856" font-size="11.5" font-family="Menlo, Consolas, monospace" fill="#333" xml:space="preserve">&quot;Resource&quot;:  &quot;web-bucket/*&quot;,</text>
+  <text x="576" y="875" font-size="11.5" font-family="Menlo, Consolas, monospace" fill="#333" xml:space="preserve">&quot;Condition&quot;: AWS:SourceArn =</text>
+  <text x="576" y="894" font-size="11.5" font-family="Menlo, Consolas, monospace" fill="#333" xml:space="preserve">             THIS distribution only</text>
+  <text x="970" y="740" font-size="12" font-weight="700" fill="#555" text-anchor="start">WHY?</text>
+  <text x="970" y="760" font-size="13" font-weight="400" fill="#222" text-anchor="start">The bucket blocks all public access. Instead of</text><text x="970" y="779" font-size="13" font-weight="400" fill="#222" text-anchor="start">giving CloudFront a role, the bucket itself says who</text><text x="970" y="798" font-size="13" font-weight="400" fill="#222" text-anchor="start">may read it, and only for our distribution.</text>
+  <text x="970" y="827" font-size="12" font-weight="700" fill="#d64545" text-anchor="start">WITHOUT IT</text>
+  <text x="970" y="847" font-size="12" font-weight="400" fill="#a12a2a" text-anchor="start" font-family="Menlo, Consolas, monospace">CloudFront shows 403 AccessDenied (XML error page)</text><text x="970" y="864" font-size="12" font-weight="400" fill="#a12a2a" text-anchor="start" font-family="Menlo, Consolas, monospace">for every file</text>
+  <text x="970" y="891" font-size="12" font-weight="700" fill="#555" text-anchor="start">CODE</text>
+  <text x="970" y="911" font-size="12" font-weight="400" fill="#2f6fe0" text-anchor="start" font-family="Menlo, Consolas, monospace">terraform/modules/edge/cloudfront.tf</text>
+  </g>
+  <rect x="30" y="1232" width="660" height="120" rx="10" fill="#f7f8fa" stroke="#d0d4da" stroke-width="1.5"/>
+  <text x="50" y="1260" font-size="15" font-weight="700" fill="#111">NOT IAM: security groups</text>
+  <text x="50" y="1284" font-size="13" fill="#222">Security groups are a network firewall: can this IP connect to this port? IAM is about API</text>
+  <text x="50" y="1303" font-size="13" fill="#222">permission: may this identity call this AWS action? Task → RDS on port 5432 is a security-</text>
+  <text x="50" y="1322" font-size="13" fill="#222">group question. ECS → Secrets Manager is an IAM question.</text>
+  <rect x="710" y="1232" width="660" height="120" rx="10" fill="#f7f8fa" stroke="#d0d4da" stroke-width="1.5"/>
+  <text x="730" y="1260" font-size="15" font-weight="700" fill="#111">NOT IAM: the database login</text>
+  <text x="730" y="1284" font-size="13" fill="#222">PostgreSQL has its own username and password. IAM only decides whether ECS may READ that</text>
+  <text x="730" y="1303" font-size="13" fill="#222">password from Secrets Manager. After that, Postgres checks the login itself.</text>
+</svg>

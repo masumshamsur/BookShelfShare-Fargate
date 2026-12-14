@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1265" font-family="Helvetica, Arial, sans-serif">
+  <title>BookShelfShare on ECS Fargate: 3-Tier Web Application on AWS</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    </style>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-ghactions" viewBox="0 0 24 24"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></symbol>
+<symbol id="i-iamrole" viewBox="0 0 48 48"><path fill="#dd344c" fill-rule="evenodd" d="M44.083 32.581a72.853 72.853 0 0 0-2.082.191l-.168.018c-1.765.182-3.763.387-4.714.257-.594-.085-1.688-.56-2.848-1.063-1.966-.852-4.414-1.914-6.627-2.084-3.046-.234-8.31.34-11.703 1.931-1.962-.088-3.782-.616-5.196-1.488a46 46 0 0 1-.012-.649c0-4.136 1.938-8.015 5.32-10.65a15.2 15.2 0 0 1 7.66-2.052c6.12 0 11.553 3.617 13.672 8.942h-.813c-.814 0-1.496.576-1.663 1.34l-.412-.156c-2.03-.783-4.813-1.854-8.031-1.663-4.705.276-7.02.56-8.843 1.08l.549 1.924c1.668-.477 3.868-.74 8.41-1.008 2.785-.158 5.338.818 7.195 1.533.395.153.752.286 1.09.407v.205c0 .939.766 1.704 1.705 1.704h3.647c.937 0 1.7-.762 1.704-1.698l.354-.032a176 176 0 0 0 1.595-.151l.21-.021zM9.799 34.249c-2.65.363-4.742.039-5.608-.496.525-.371 1.71-.89 2.544-1.254a44 44 0 0 0 2.16-1.004c1.154.879 2.583 1.538 4.165 1.931-.915.368-2.048.658-3.261.823M36.868 29.3h3.055v-1.366h-3.055zM26.586 13c8.368 0 15.396 6.295 16.43 14.492q-.43.042-.912.086l-.185.016a1.704 1.704 0 0 0-1.7-1.66h-.711c-2.201-6.477-8.576-10.942-15.795-10.942-2.674 0-5.29.612-7.641 1.775q.024-.022.046-.042A16.6 16.6 0 0 1 26.586 13m18.94 14.794a1.6 1.6 0 0 0-.497-.298C43.983 18.185 36.049 11 26.586 11a18.6 18.6 0 0 0-11.732 4.175 18.5 18.5 0 0 0-6.85 14.406c0 .041.004.082.004.123-.667.335-1.372.655-2.073.962-2.136.934-3.68 1.608-3.91 2.826-.057.309-.067.914.52 1.502 1.038 1.037 3.028 1.409 5.05 1.409.842 0 1.688-.064 2.474-.172 1.339-.182 3.839-.673 5.536-1.915 2.678-1.941 8.733-2.667 11.886-2.422 1.879.145 4.155 1.132 5.985 1.925 1.396.607 2.5 1.085 3.366 1.208 1.19.163 3.136-.037 5.195-.248l.173-.017a63 63 0 0 1 1.592-.151c.215-.021.428-.036.712-.056.88-.062 1.569-.8 1.569-1.68v-3.829c0-.478-.202-.934-.556-1.252"/></symbol>
+<symbol id="i-awscloud" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#242f3e" d="M0 0h40v40H0z"/><path fill="#fff" d="M32.698 23.9c.361.47-.4 2.4-.74 3.264-.105.262.117.365.35.168 1.512-1.284 1.904-3.975 1.593-4.363-.307-.386-2.95-.717-4.563.432-.249.177-.206.42.07.389.907-.112 2.93-.357 3.29.11m-.842 2.01c.518-.378.074-.941-.454-.72-3.513 1.464-7.327 2.173-10.8 2.173-5.143 0-10.127-1.39-14.156-3.695-.352-.202-.613.155-.319.414 3.733 3.316 8.67 5.309 14.147 5.309 3.91 0 8.451-1.208 11.582-3.481m-2.144-5.215a6.6 6.6 0 0 1-1.459-.161q-.714-.163-1.093-.373-.233-.128-.29-.258a.7.7 0 0 1-.059-.26v-.47q0-.29.216-.292.083.002.173.033.091.034.241.098.48.21 1.044.324.564.113 1.126.113.895 0 1.384-.308a.97.97 0 0 0 .49-.873.88.88 0 0 0-.258-.65q-.256-.258-.952-.484l-1.375-.421q-1.045-.325-1.517-.938a2.17 2.17 0 0 1-.472-1.347q0-.581.258-1.027.255-.445.676-.761.427-.314.99-.478A4.3 4.3 0 0 1 30.025 12q.315 0 .64.04a6.3 6.3 0 0 1 1.15.252q.248.082.4.162a.9.9 0 0 1 .28.227.5.5 0 0 1 .083.308v.436q0 .291-.217.29-.114.002-.364-.111c-.54-.24-1.15-.356-1.82-.356q-.815 0-1.262.258-.448.26-.448.827 0 .388.283.655.281.267 1.044.51l1.342.423q1.028.322 1.466.888.441.568.441 1.295 0 .6-.25 1.078-.248.477-.689.817a3.1 3.1 0 0 1-1.05.518q-.615.179-1.343.178m-12.165-.244q-.248.002-.365-.087-.117-.09-.199-.365l-2.222-7.157a1.8 1.8 0 0 1-.082-.371q0-.227.233-.227h.927q.265 0 .374.09.106.086.19.364l1.59 6.12 1.477-6.12q.066-.278.181-.364.116-.09.38-.09h.765q.263 0 .38.09.116.086.182.364l1.493 6.2 1.64-6.2q.082-.278.19-.364.109-.09.373-.09h.878q.233 0 .233.227a1 1 0 0 1-.016.144 2 2 0 0 1-.068.227l-2.286 7.157q-.083.275-.2.365-.116.088-.364.087h-.813q-.264.001-.38-.094-.116-.099-.182-.373l-1.476-5.96-1.457 5.96q-.067.274-.183.373-.116.095-.38.094zM9.94 19.449q.465 0 .98-.17.513-.17.893-.592.232-.259.324-.591.09-.33.09-.801v-.388a8 8 0 0 0-1.757-.211q-.945 0-1.408.373-.464.37-.465 1.07 0 .645.35.978.347.332.993.332m3.846-1.408q0 .517.107.825.11.31.307.664a.4.4 0 0 1 .066.209q0 .148-.182.276l-.597.39a.5.5 0 0 1-.248.08.4.4 0 0 1-.282-.128 2 2 0 0 1-.339-.43 6 6 0 0 1-.29-.544q-1.112 1.28-2.785 1.28-1.194.001-1.89-.664-.696-.664-.696-1.78 0-1.182.863-1.903.86-.72 2.32-.721.48 0 1.002.073t1.084.203v-.68q.001-1.052-.446-1.482-.446-.428-1.54-.428a4.5 4.5 0 0 0-1.02.12 7.5 7.5 0 0 0-1.02.315 3 3 0 0 1-.33.122.7.7 0 0 1-.15.024q-.199.001-.2-.292v-.452q.001-.228.068-.323.066-.099.265-.195a6 6 0 0 1 1.192-.421 6 6 0 0 1 1.476-.18c1.126 0 1.952.254 2.477.754q.787.753.788 2.275z"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 48 48"><path fill="#242f3e" fill-rule="evenodd" d="M28.639 9.286c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.51 1.293 4.728 3.256 6.039a11.9 11.9 0 0 0-3.546 2.1l1.303 1.518A9.77 9.77 0 0 1 34 16.572c1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967H34v2h11a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666M8.639 9.286C8.639 6.371 11.052 4 14.019 4s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286M14 26H4.046C4.53 20.717 8.81 16.572 14 16.572c1.802 0 3.569.505 5.109 1.461.432.269.849.575 1.24.91l1.303-1.517a11.71 11.71 0 0 0-3.524-2.093c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C5.302 17.071 2 21.638 2 27a1 1 0 0 0 1 1h11zm.046 18c.484-5.283 4.764-9.428 9.954-9.428 1.802 0 3.569.505 5.109 1.461 2.74 1.702 4.538 4.692 4.844 7.967zm4.593-16.714c0-2.915 2.413-5.286 5.38-5.286s5.378 2.371 5.378 5.286-2.412 5.286-5.378 5.286-5.38-2.371-5.38-5.286m11.524 7.048a11.7 11.7 0 0 0-2.035-1.001c1.97-1.31 3.269-3.531 3.269-6.047 0-4.017-3.31-7.286-7.378-7.286-4.069 0-7.38 3.269-7.38 7.286 0 2.515 1.298 4.737 3.268 6.046C15.302 35.071 12 39.638 12 45a1 1 0 0 0 1 1h22a1 1 0 0 0 1-1c0-4.343-2.236-8.43-5.837-10.666"/></symbol>
+<symbol id="i-r53" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M24 9l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z"/></g><text x="24" y="29" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">53</text></symbol>
+<symbol id="i-waf" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="10" y="13" width="28" height="22"/><path d="M10 20.3h28M10 27.6h28M19 13v7.3M29 13v7.3M14 20.3v7.3M24 20.3v7.3M34 20.3v7.3M19 27.6v7.4M29 27.6v7.4"/></g></symbol>
+<symbol id="i-cf" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><circle cx="24" cy="24" r="13"/><ellipse cx="24" cy="24" rx="6" ry="13"/><path d="M11 24h26M13.5 17h21M13.5 31h21"/></g></symbol>
+<symbol id="i-acm" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><circle cx="24" cy="20" r="9"/><path d="M19 27l-3 12 8-4 8 4-3-12"/><path d="M20 20l3 3 5-6"/></g></symbol>
+<symbol id="i-vpc" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#8c4fff" d="M0 0h40v40H0z"/><path fill="#fff" d="m30.97 21.03-2.943-1.264v10.49c2.545-.353 2.932-2.969 2.948-3.088zm-3.943 9.24V19.76l-3.035 1.272v6.201c.013.054.445 2.767 3.035 3.036m.306-11.723a.5.5 0 0 1 .39.001l3.945 1.692a.5.5 0 0 1 .303.46v6.533c-.183 1.447-1.357 4.063-4.527 4.063-3.075 0-4.254-2.612-4.448-3.994l-.004-6.603c0-.2.12-.383.306-.46zm5.65.637-5.461-2.406-5.53 2.327v7.128c-.001.042-.054 2.868 1.657 4.623.917.941 2.194 1.42 3.795 1.42 1.602 0 2.887-.48 3.819-1.423 1.735-1.758 1.72-4.585 1.72-4.613zM31.98 31.55c-1.127 1.144-2.654 1.725-4.536 1.725-1.884 0-3.404-.58-4.517-1.727-2.005-2.063-1.94-5.197-1.935-5.329v-7.446a.5.5 0 0 1 .305-.46l6.035-2.54a.5.5 0 0 1 .396.003l5.956 2.625c.182.08.299.26.299.457v7.375c.002.125.027 3.255-2.003 5.317m-20.988-7.314h8v1h-8c-2.811 0-4.811-2.016-4.98-5.016A4 4 0 0 1 6 19.841c0-2.509 1.318-4.223 3.817-4.979a8 8 0 0 1-.032-.647c0-2.916 1.577-5.445 4.017-6.445 3.298-1.348 7.042-.894 9.106 1.104a8.2 8.2 0 0 1 1.76 2.485c.609-.45 1.4-.66 2.349-.614 1.78.09 3.149 1.713 3.433 4.007 1.498.124 2.485.883 3.01 2.308l-.937.346c-.428-1.157-1.208-1.673-2.531-1.673a.5.5 0 0 1-.5-.47c-.138-2.338-1.406-3.463-2.526-3.519-.945-.053-1.645.22-2.08.791a.5.5 0 0 1-.472.193.5.5 0 0 1-.395-.323 7.4 7.4 0 0 0-1.807-2.814c-1.788-1.73-5.09-2.099-8.031-.895-2.063.845-3.396 3.011-3.396 5.52 0 .272.035.695.066.958a.5.5 0 0 1-.376.544C8.169 16.29 7 17.678 7 19.841c0 .101-.001.201.009.302.14 2.495 1.703 4.093 3.983 4.093"/></g></symbol>
+<symbol id="i-pub" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#7aa116" d="M0 0h40v40H0z"/><path fill="#fff" d="M19.536 22.049c1.106 0 2.006.899 2.006 2.005s-.9 2.006-2.006 2.006-2.006-.9-2.006-2.006.9-2.005 2.006-2.005m-.524 4.958v3.494h1v-3.489a3 3 0 0 0 2.53-2.958 3.01 3.01 0 0 0-3.006-3.005 3.01 3.01 0 0 0-3.006 3.005 3.006 3.006 0 0 0 2.482 2.953M10 33.014h19.012V18H10zm4.046-20.53A5.49 5.49 0 0 1 19.529 7a5.49 5.49 0 0 1 5.483 5.484V17H14.046zM29.512 17h-3.5v-4.516A6.49 6.49 0 0 0 19.529 6a6.49 6.49 0 0 0-6.483 6.484V17H9.5a.5.5 0 0 0-.5.5v16.014a.5.5 0 0 0 .5.5h20.012a.5.5 0 0 0 .5-.5V17.5a.5.5 0 0 0-.5-.5"/></g></symbol>
+<symbol id="i-priv" viewBox="0 0 40 40"><g fill="none" fill-rule="evenodd"><path fill="#00a4a6" d="M0 0h40v40H0z"/><path fill="#fff" d="M19.536 22.049c1.106 0 2.006.899 2.006 2.005s-.9 2.006-2.006 2.006-2.006-.9-2.006-2.006.9-2.005 2.006-2.005m-.524 4.958v3.494h1v-3.489a3 3 0 0 0 2.53-2.958 3.01 3.01 0 0 0-3.006-3.005 3.01 3.01 0 0 0-3.006 3.005 3.006 3.006 0 0 0 2.482 2.953M10 33.014h19.012V18H10zm4.046-20.53A5.49 5.49 0 0 1 19.529 7a5.49 5.49 0 0 1 5.483 5.484V17H14.046zM29.512 17h-3.5v-4.516A6.49 6.49 0 0 0 19.529 6a6.49 6.49 0 0 0-6.483 6.484V17H9.5a.5.5 0 0 0-.5.5v16.014a.5.5 0 0 0 .5.5h20.012a.5.5 0 0 0 .5-.5V17.5a.5.5 0 0 0-.5-.5"/></g></symbol>
+<symbol id="i-igw" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M33.431 35.178h-1.498V17.502a1 1 0 0 0-.589-.911l-.092-.042c-2.009-.907-4.088-1.846-7.076-1.846-3.123 0-5.415 1.009-7.68 2.134a1 1 0 0 0-.556.896v17.445h-1.463V16.312c2.434-1.98 5.943-3.107 9.71-3.107 3.5 0 6.838.997 9.244 2.748zm-9.245-23.973c-4.425 0-8.569 1.419-11.37 3.895a1 1 0 0 0-.339.749v20.329a1 1 0 0 0 1 1h3.463a1 1 0 0 0 1-1V18.356c1.92-.927 3.78-1.653 6.236-1.653 2.335 0 4.033.675 5.757 1.446v18.029a1 1 0 0 0 1 1h3.498a1 1 0 0 0 1-1v-20.72c0-.304-.139-.592-.378-.783-2.774-2.205-6.735-3.47-10.867-3.47m-.232 32.704C12.952 43.909 4 34.957 4 23.954S12.952 4 23.954 4C34.957 4 43.91 12.95 43.91 23.954c0 11.003-8.952 19.955-19.955 19.955m0-41.91C11.848 2 2 11.85 2 23.955c0 12.107 9.85 21.955 21.955 21.955 12.106 0 21.955-9.848 21.955-21.955C45.91 11.849 36.06 2 23.954 2"/></symbol>
+<symbol id="i-nat" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M13.626 35.92v-2.837l1.774 1.419zm-.375-5.7a1.001 1.001 0 0 0-1.625.781v7a1.001 1.001 0 0 0 1.625.782l4.374-3.5a1 1 0 0 0 0-1.562zm24-3.383v-3.922l1.962 1.96zm4.083-2.668-4.376-4.375a1 1 0 0 0-1.706.707v3.375h-7.627v-9.5a1 1 0 0 0-1-1h-7.693v2h6.694v8.5H18.75v2h6.875v8.5h-6.693v2h7.694a1 1 0 0 0 1-1v-9.5h7.625v3.376a1 1 0 0 0 1.708.707l4.374-4.376a1 1 0 0 0 0-1.414m-27.708 2.127v-2.84l1.774 1.42zm-.375-5.701a1 1 0 0 0-1.625.78v7.002a1.001 1.001 0 0 0 1.625.78l4.374-3.5a1 1 0 0 0 0-1.562zm.375-4.8v-2.838l1.774 1.419zm-.375-5.7a1.001 1.001 0 0 0-1.625.781v7a1.001 1.001 0 0 0 1.625.78l4.374-3.5a1 1 0 0 0 0-1.561zM24 44.003C12.971 44.003 4 35.03 4 24S12.973 4 24 4c11.03 0 20.002 8.973 20.002 20 0 11.03-8.973 20.003-20.002 20.003M24 2C11.868 2 2 11.869 2 24c0 12.133 9.869 22.003 22 22.003 12.133 0 22.002-9.87 22.002-22.002S36.133 2 24 2"/></symbol>
+<symbol id="i-alb" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M33.69 34.375h2.345V32H33.69zm-6.939 0h2.375V32h-2.375zm-7.875 0h2.375V32h-2.375zm-6.91 0h2.285V32h-2.285zm6.035-17.5h12V11h-12zM37.035 30h-1.534v-3.375a1 1 0 0 0-1-1h-2.5V22.25a1 1 0 0 0-1-1h-6v-2.375h6a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-14a1 1 0 0 0-1 1v7.875a1 1 0 0 0 1 1h6v2.375h-6a1 1 0 0 0-1 1v3.375h-2.5a1 1 0 0 0-1 1V30h-1.536a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.286a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.75a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-1.625v-3.375a1 1 0 0 0-1-1h-1.625V23.25h12v2.375h-1.625a1 1 0 0 0-1 1V30h-1.625a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.375a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1h-.75v-2.375h4.125V30h-.811a1 1 0 0 0-1 1v4.375a1 1 0 0 0 1 1h4.345a1 1 0 0 0 1-1V31a1 1 0 0 0-1-1M24.001 44C12.972 44 4 35.028 4 24S12.972 4 24.001 4c11.028 0 20 8.972 20 20s-8.972 20-20 20m0-42C11.869 2 2 11.869 2 24s9.869 22 22.001 22c12.13 0 22-9.869 22-22s-9.87-22-22-22"/></symbol>
+<symbol id="i-ecs" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#ed7100" d="M0 0h64v64H0z"/><path fill="#fff" d="m50 36.382-6-3V25a1 1 0 0 0-.515-.874L35 19.412V12.75l15 8.822zm1.507-16.244-17-10a1.001 1.001 0 0 0-1.507.863v9c0 .362.197.697.515.873L42 25.588V34c0 .38.214.725.553.895l8 4a1 1 0 0 0 .972-.044c.295-.183.475-.504.475-.85V21c0-.355-.188-.683-.493-.863M32 51.828 15 41.439V21.554l14-8.75v6.642l-7.53 4.706A1 1 0 0 0 21 25v13a1 1 0 0 0 .485.857l10 6a1 1 0 0 0 .994.021l10.509-5.732 5.047 2.883zm18.496-10.696-7-4a1 1 0 0 0-.975-.01l-10.498 5.726L23 37.434v-11.88l7.53-4.706A1 1 0 0 0 31 20v-9a1 1 0 0 0-1.53-.847l-16 10A1 1 0 0 0 13 21v21c0 .348.182.671.479.854l18 11a1 1 0 0 0 1.042 0l18-11a1 1 0 0 0-.025-1.722"/></g></symbol>
+<symbol id="i-ecssvc" viewBox="0 0 48 48"><path fill="#ed7100" fill-rule="evenodd" d="M24.933 38.213h12.741v-2H24.933zm0-9.91h12.741v-2H24.933zm0-9.91h12.741v-2H24.933zm-5.372 19.944h2.247V36.09h-2.247zm-1 2h4.247a1 1 0 0 0 1-1V35.09a1 1 0 0 0-1-1h-4.247a1 1 0 0 0-1 1v4.247a1 1 0 0 0 1 1m1-11.91h2.247V26.18h-2.247zm-1 2h4.247a1 1 0 0 0 1-1V25.18a1 1 0 0 0-1-1h-4.247a1 1 0 0 0-1 1v4.247a1 1 0 0 0 1 1m1-11.91h2.247V16.27h-2.247zm-1 2h4.247a1 1 0 0 0 1-1V15.27a1 1 0 0 0-1-1h-4.247a1 1 0 0 0-1 1v4.247a1 1 0 0 0 1 1M16.023 44h23.483V12.022H16.023zm-2.001-32.977v28.73h-2.247V7.776h23.484v2.247H15.022a1 1 0 0 0-1 1M9.775 6.776v29.202H8V4h23.483v1.776H10.775a1 1 0 0 0-1 1m30.731 3.247h-3.247V6.776a1 1 0 0 0-1-1h-2.776V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v33.978a1 1 0 0 0 1 1h2.775v2.775a1 1 0 0 0 1 1h3.247V45a1 1 0 0 0 1 1h25.484a1 1 0 0 0 1-1V11.023a1 1 0 0 0-1-1"/></symbol>
+<symbol id="i-task" viewBox="0 0 48 48"><path fill="#ed7100" fill-rule="evenodd" d="M20.25 36.375H36v-2H20.25zm0-12.25H36v-2H20.25zm0-12.25H36v-2H20.25zM13.375 37h3.25v-3.25h-3.25zm-1 2h5.25a1 1 0 0 0 1-1v-5.25a1 1 0 0 0-1-1h-5.25a1 1 0 0 0-1 1V38a1 1 0 0 0 1 1m1-14.25h3.25V21.5h-3.25zm-1 2h5.25a1 1 0 0 0 1-1V20.5a1 1 0 0 0-1-1h-5.25a1 1 0 0 0-1 1v5.25a1 1 0 0 0 1 1m1-14.25h3.25V9.25h-3.25zm-1 2h5.25a1 1 0 0 0 1-1V8.25a1 1 0 0 0-1-1h-5.25a1 1 0 0 0-1 1v5.25a1 1 0 0 0 1 1M9 44h29.5V4H9zM39.5 2H8a1 1 0 0 0-1 1v42a1 1 0 0 0 1 1h31.5a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1"/></symbol>
+<symbol id="i-rds" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#C925D1"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="13" rx="11" ry="4"/><path d="M13 13v22c0 2.2 4.9 4 11 4s11-1.8 11-4V13M13 20.5c0 2.2 4.9 4 11 4s11-1.8 11-4M13 28c0 2.2 4.9 4 11 4s11-1.8 11-4"/></g></symbol>
+<symbol id="i-s3" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#7AA116"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="14" rx="12" ry="4"/><path d="M12 14l3 21c0 2 4 3.5 9 3.5s9-1.5 9-3.5l3-21"/></g></symbol>
+<symbol id="i-ecr" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#ed7100" d="M0 0h64v64H0z"/><path fill="#fff" d="M30.726 29.922c-.447.26-.726.745-.726 1.263v20.35l-15-8.677V23.01l17.172-9.933 14.916 7.38zm18.978-9.502c0-.518-.278-1-.783-1.288l-16.042-7.936a1.45 1.45 0 0 0-1.451-.002l-17.699 10.24c-.449.259-.729.743-.729 1.263v20.476c0 .518.279 1.001.728 1.262l16.088 9.306a1.45 1.45 0 0 0 1.456.001c.449-.259.728-.743.728-1.263v-20.98l16.978-9.821c.448-.259.726-.74.726-1.258M50 42.941l-12.996 8.592V44.41l6.599-4.994c.25-.19.397-.486.397-.8V30.48l6-3.474zm1.273-18.142a1.45 1.45 0 0 0-1.456 0l-6.938 4.014c-.24.13-.879.475-.879 1.217v8.087l-6.337 4.796a1.47 1.47 0 0 0-.659 1.221v8.412c0 .52.28 1.004.729 1.264.218.125.462.19.712.19.264 0 .537-.072.794-.222l14.036-9.28c.447-.26.725-.744.725-1.262V26.063c0-.52-.279-1.004-.727-1.264"/></g></symbol>
+<symbol id="i-secrets" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="13" y="22" width="22" height="16" rx="2"/><path d="M18 22v-5a6 6 0 0 1 12 0v5M24 30v4"/></g><circle cx="24" cy="29" r="2.2" fill="#fff"/></symbol>
+<symbol id="i-cw" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#e7157b" d="M0 0h64v64H0z"/><path fill="#fff" d="M42.184 39.381a4.095 4.095 0 0 0-8.189 0 4.095 4.095 0 0 0 8.189 0m2 0c0 3.353-2.734 6.081-6.095 6.081s-6.094-2.728-6.094-6.08c0-3.354 2.734-6.082 6.094-6.082s6.095 2.728 6.095 6.081m6.559 10.235-4.897-4.4a10 10 0 0 1-1.061 1.19l4.886 4.397a.806.806 0 0 0 1.131-.059.8.8 0 0 0-.059-1.128m-12.654-2.524c4.262 0 7.729-3.46 7.729-7.71 0-4.252-3.467-7.711-7.729-7.711-4.26 0-7.727 3.459-7.727 7.71s3.467 7.71 7.727 7.71m13.992 1.042a2.796 2.796 0 0 1 .207 3.946c-.553.61-1.317.92-2.083.92a2.8 2.8 0 0 1-1.872-.713l-5.161-4.646a9.67 9.67 0 0 1-5.083 1.446c-5.364 0-9.727-4.354-9.727-9.706s4.363-9.706 9.727-9.706c5.365 0 9.729 4.354 9.729 9.706a9.6 9.6 0 0 1-.921 4.095zM17.697 23.538c0 .401.023.8.07 1.185a.997.997 0 0 1-.806 1.101C15.084 26.308 12 27.772 12 32.157c0 3.323 1.836 5.157 3.377 6.11.672.423 1.263.638 1.761.643h8.989v1.996h-9c-.884-.01-1.827-.329-2.81-.947C12.708 38.964 10 36.62 10 32.157c0-5.27 3.526-7.293 5.71-8.04a14 14 0 0 1-.013-.579c0-4.378 2.976-8.916 6.924-10.56 4.611-1.927 9.498-.971 13.066 2.556 1.047 1.033 1.917 2.274 2.598 3.702a5.3 5.3 0 0 1 3.174-1.061c2.415 0 5.128 1.793 5.663 5.715C50.58 24.722 54 27.278 54 32.217c0 2.89-1.136 5.24-3.287 6.792l-1.172-1.616C51.173 36.214 52 34.473 52 32.217c0-4.978-4.189-6.217-5.99-6.519a.996.996 0 0 1-.824-1.127c-.255-3.04-2.045-4.401-3.727-4.401-1.057 0-2.05.516-2.725 1.416a.999.999 0 0 1-1.741-.26c-.634-1.752-1.547-3.223-2.712-4.375-1.43-1.411-5.348-4.444-10.89-2.132-3.193 1.33-5.694 5.16-5.694 8.72"/></g></symbol>
+<symbol id="i-sns" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#E7157B"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M17 17a10 10 0 0 0 0 14M31 17a10 10 0 0 1 0 14M12.5 12.5a16 16 0 0 0 0 23M35.5 12.5a16 16 0 0 1 0 23"/></g><circle cx="24" cy="24" r="3.5" fill="#fff"/></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><rect x="8" y="13" width="32" height="22" rx="2" fill="#fff" stroke="#232f3e" stroke-width="2"/><path d="M8 15l16 12 16-12" fill="none" stroke="#232f3e" stroke-width="2"/></symbol>
+  </defs>
+  <rect width="1500" height="1265" fill="#fff"/>
+  <text x="750" y="55" text-anchor="middle" font-size="28" font-weight="700" fill="#111">BookShelfShare on ECS Fargate: 3-Tier Web Application on AWS</text>
+  <text x="750" y="80" text-anchor="middle" font-size="14" fill="#222">Book-lending platform · Containers on Fargate across 2 Availability Zones · us-east-1</text>
+  <rect x="30" y="120" width="230" height="540" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+  <rect x="30" y="120" width="230" height="40" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+  <text x="145" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6fe0">CI/CD</text>
+  <use href="#i-github" x="60" y="180" width="40" height="40"/>
+  <text x="110" y="196" class="tb">GitHub</text>
+  <text x="110" y="213" class="sm">BookShelfShare-Fargate</text>
+  <path d="M100 228 V266" class="flow" marker-end="url(#a)"/>
+  <text x="110" y="252" class="sm">git push</text>
+  <rect x="55" y="270" width="180" height="130" rx="4" fill="#f4f5f7" stroke="#dcdfe4"/>
+  <use href="#i-ghactions" x="115" y="290" width="60" height="60"/>
+  <text x="145" y="368" class="lbl">GitHub Actions</text>
+  <text x="145" y="386" class="sm" text-anchor="middle">test · docker build</text>
+  <path d="M100 400 V470" class="flow" marker-end="url(#a)"/>
+  <text x="110" y="432" class="sm">OIDC federation</text>
+  <text x="110" y="447" class="sm">(no static keys)</text>
+  <use href="#i-iamrole" x="76" y="474" width="48" height="48"/>
+  <text x="100" y="540" class="lbl">IAM Deploy Role</text><text x="100" y="555" class="sm" text-anchor="middle">(OIDC trust + PassRole)</text>
+  <text x="48" y="588" class="tb">Pipeline jobs</text>
+  <text x="48" y="608" class="sm">① image → ECR (SHA tag)</text>
+  <text x="48" y="625" class="sm">② new task def → ECS</text>
+  <text x="48" y="642" class="sm">③ frontend → S3</text>
+  <path d="M235 300 H272 V100 H1420 V344 H1338" class="cicd" marker-end="url(#b)"/>
+  <path d="M1420 210 H1338" class="cicd" marker-end="url(#b)"/>
+  <text x="1410" y="94" class="sm" text-anchor="end" fill="#2f6fe0">① docker push → ECR   ·   ③ sync to S3 + CloudFront invalidation</text>
+  <path d="M235 350 H298 V640 H426" class="cicd" marker-end="url(#b)"/>
+  <text x="318" y="660" font-size="11" fill="#2f6fe0">② new task def,</text>
+  <text x="318" y="674" font-size="11" fill="#2f6fe0">update service</text>
+  <rect x="285" y="120" width="1185" height="815" rx="4" fill="none" stroke="#232f3e" stroke-width="1.5"/>
+  <use href="#i-awscloud" x="285" y="120" width="40" height="40"/>
+  <text x="335" y="145" class="tb">AWS Cloud · us-east-1</text>
+  <use href="#i-users" x="336" y="186" width="48" height="48"/>
+  <text x="360" y="252" class="lbl">Users</text><text x="360" y="267" class="sm" text-anchor="middle">browser / mobile</text>
+  <path d="M386 210 H452" class="flow" marker-end="url(#a)"/>
+  <use href="#i-r53" x="456" y="186" width="48" height="48"/>
+  <text x="480" y="252" class="lbl">Amazon Route 53</text><text x="480" y="267" class="sm" text-anchor="middle">(optional)</text>
+  <path d="M506 210 H582" class="flow" marker-end="url(#a)"/>
+  <use href="#i-waf" x="586" y="186" width="48" height="48"/>
+  <text x="610" y="252" class="lbl">AWS WAF</text><text x="610" y="267" class="sm" text-anchor="middle">OWASP rules · rate limit</text>
+  <path d="M636 210 H732" class="flow" marker-end="url(#a)"/>
+  <use href="#i-cf" x="736" y="186" width="48" height="48"/>
+  <text x="792" y="206" font-size="13" font-weight="700" fill="#222">Amazon CloudFront</text>
+  <text x="792" y="222" class="sm">CDN · HTTPS edge</text>
+  <use href="#i-acm" x="792" y="237" width="26" height="26"/>
+  <text x="824" y="255" class="sm">ACM cert (with custom domain)</text>
+  <path d="M760 184 V160 H1310 V182" class="flow" marker-end="url(#a)"/>
+  <text x="1035" y="154" class="sm" text-anchor="middle">static frontend + covers (Origin Access Control)</text>
+  <path d="M760 236 V272" class="flow" marker-end="url(#a)"/>
+  <text x="752" y="262" class="sm" text-anchor="end">/api/* origin</text>
+  <rect x="310" y="300" width="840" height="610" fill="none" stroke="#8c4fff" stroke-width="1.5"/>
+  <use href="#i-vpc" x="310" y="300" width="40" height="40"/>
+  <text x="358" y="326" font-size="15" font-weight="700" fill="#8c4fff">VPC · 10.0.0.0/16</text>
+  <rect x="318" y="375" width="80" height="46" rx="4" fill="#eef6e7" stroke="#7aa116"/><text x="358" y="394" text-anchor="middle" font-size="11" font-weight="700" fill="#222">WEB TIER</text><text x="358" y="410" text-anchor="middle" font-size="10" fill="#555">public</text>
+  <rect x="318" y="565" width="80" height="46" rx="4" fill="#edf3fc" stroke="#2f6fe0"/><text x="358" y="584" text-anchor="middle" font-size="11" font-weight="700" fill="#222">APP TIER</text><text x="358" y="600" text-anchor="middle" font-size="10" fill="#555">private</text>
+  <rect x="318" y="785" width="80" height="46" rx="4" fill="#f8f0fb" stroke="#c925d1"/><text x="358" y="804" text-anchor="middle" font-size="11" font-weight="700" fill="#222">DATA TIER</text><text x="358" y="820" text-anchor="middle" font-size="10" fill="#555">isolated</text>
+  <rect x="405" y="345" width="340" height="115" fill="#eef6e7" stroke="#cfe3bf"/>
+  <use href="#i-pub" x="412" y="352" width="24" height="24"/>
+  <text x="444" y="366" font-size="13" font-weight="700" fill="#3b7a17">Public Subnet A</text>
+  <text x="444" y="382" class="sm">10.0.1.0/24 · us-east-1a</text>
+  <rect x="775" y="345" width="340" height="115" fill="#eef6e7" stroke="#cfe3bf"/>
+  <use href="#i-pub" x="782" y="352" width="24" height="24"/>
+  <text x="814" y="366" font-size="13" font-weight="700" fill="#3b7a17">Public Subnet B</text>
+  <text x="814" y="382" class="sm">10.0.2.0/24 · us-east-1b</text>
+  <rect x="405" y="480" width="340" height="210" fill="#edf3fc" stroke="#c9dbf5"/>
+  <use href="#i-priv" x="412" y="487" width="24" height="24"/>
+  <text x="444" y="501" font-size="13" font-weight="700" fill="#2f6fe0">Private App Subnet A</text>
+  <text x="444" y="517" class="sm">10.0.11.0/24 · us-east-1a</text>
+  <rect x="775" y="480" width="340" height="210" fill="#edf3fc" stroke="#c9dbf5"/>
+  <use href="#i-priv" x="782" y="487" width="24" height="24"/>
+  <text x="814" y="501" font-size="13" font-weight="700" fill="#2f6fe0">Private App Subnet B</text>
+  <text x="814" y="517" class="sm">10.0.12.0/24 · us-east-1b</text>
+  <rect x="405" y="710" width="340" height="190" fill="#f8f0fb" stroke="#e6cdee"/>
+  <use href="#i-priv" x="412" y="717" width="24" height="24"/>
+  <text x="444" y="731" font-size="13" font-weight="700" fill="#a21caf">Private DB Subnet A</text>
+  <text x="444" y="747" class="sm">10.0.21.0/24 · us-east-1a</text>
+  <rect x="775" y="710" width="340" height="190" fill="#f8f0fb" stroke="#e6cdee"/>
+  <use href="#i-priv" x="782" y="717" width="24" height="24"/>
+  <text x="814" y="731" font-size="13" font-weight="700" fill="#a21caf">Private DB Subnet B</text>
+  <text x="814" y="747" class="sm">10.0.22.0/24 · us-east-1b</text>
+  <rect x="738" y="278" width="44" height="44" fill="#fff"/>
+  <use href="#i-igw" x="736" y="276" width="48" height="48"/>
+  <text x="792" y="296" class="sm" font-weight="700">Internet Gateway</text>
+  <use href="#i-nat" x="616" y="371" width="48" height="48"/>
+  <text x="612" y="400" font-size="13" font-weight="600" text-anchor="end" fill="#222">NAT Gateway</text>
+  <use href="#i-alb" x="736" y="371" width="48" height="48"/>
+  <text x="792" y="425" font-size="13" font-weight="700" fill="#222">Application Load Balancer</text>
+  <text x="792" y="441" class="sm">HTTP :80 from CloudFront only</text>
+  <path d="M760 324 V367" class="flow" marker-end="url(#a)"/>
+  <path d="M640 371 V316 H732" class="api" marker-end="url(#c)"/>
+  <rect x="418" y="520" width="694" height="160" rx="4" fill="none" stroke="#ed7100" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <use href="#i-ecs" x="426" y="526" width="18" height="18"/>
+  <text x="450" y="540" font-size="12" font-weight="700" fill="#c25700">ECS Cluster</text>
+  <rect x="430" y="550" width="670" height="122" rx="3" fill="#fbfbfc" fill-opacity="0.55" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <use href="#i-ecssvc" x="436" y="555" width="20" height="20"/>
+  <text x="460" y="569" font-size="12" font-weight="700" fill="#222">ECS Service · Fargate</text>
+  <text x="442" y="586" font-size="11" fill="#222">desired 2 · min 2 · max 4</text>
+  <text x="442" y="601" font-size="11" fill="#222">CPU target 50%</text>
+  <text x="442" y="616" font-size="11" fill="#222">circuit breaker + rollback</text>
+  <use href="#i-task" x="616" y="576" width="48" height="48"/>
+  <text x="640" y="642" class="lbl">Fargate task</text>
+  <text x="640" y="657" class="sm" text-anchor="middle">api container :3000</text>
+  <use href="#i-task" x="856" y="576" width="48" height="48"/>
+  <text x="880" y="642" class="lbl">Fargate task</text>
+  <text x="880" y="657" class="sm" text-anchor="middle">api container :3000</text>
+  <use href="#i-iamrole" x="949" y="554" width="26" height="26"/>
+  <text x="962" y="593" text-anchor="middle" font-size="11" fill="#222">Execution role</text><text x="962" y="605" text-anchor="middle" font-size="10" fill="#666">(used by ECS)</text>
+  <use href="#i-iamrole" x="1041" y="554" width="26" height="26"/>
+  <text x="1054" y="593" text-anchor="middle" font-size="11" fill="#222">Task role</text><text x="1054" y="605" text-anchor="middle" font-size="10" fill="#666">(used by app)</text>
+  <path d="M760 419 V600 H668" class="flow" marker-end="url(#a)"/>
+  <path d="M760 600 H852" class="flow" marker-end="url(#a)"/>
+  <text x="768" y="474" class="sm">HTTP :3000 → task IPs</text>
+  <path d="M640 576 V423" class="api" marker-end="url(#c)"/>
+  <text x="648" y="474" class="sm" fill="#6b7280">outbound</text>
+  <path d="M640 662 V787" class="flow" marker-end="url(#a)"/>
+  <path d="M880 662 V696 H640" class="flow"/>
+  <text x="760" y="692" class="sm" text-anchor="middle">TCP 5432 → sg-db</text>
+  <use href="#i-rds" x="616" y="791" width="48" height="48"/>
+  <text x="640" y="857" class="lbl">RDS PostgreSQL</text><text x="640" y="872" class="sm" text-anchor="middle">Primary</text>
+  <use href="#i-rds" x="856" y="791" width="48" height="48"/>
+  <text x="880" y="857" class="lbl">RDS PostgreSQL</text><text x="880" y="872" class="sm" text-anchor="middle">Standby (Multi-AZ, optional)</text>
+  <path d="M668 815 H852" class="repl" marker-end="url(#d)" marker-start="url(#d)"/>
+  <text x="760" y="805" text-anchor="middle" font-size="11" fill="#a21caf">sync replication</text>
+  <path d="M906 615 H1200 V210" class="api"/>
+  <text x="958" y="631" font-size="11" fill="#6b7280">AWS API calls</text>
+  <path d="M1200 210 H1282" class="api" marker-end="url(#c)"/>
+  <text x="1206" y="204" font-size="11" fill="#222">book covers</text>
+  <text x="1206" y="224" font-size="10" fill="#6b7280">task role</text>
+  <path d="M1200 344 H1282" class="api" marker-end="url(#c)"/>
+  <text x="1206" y="338" font-size="11" fill="#222">image pull</text>
+  <text x="1206" y="358" font-size="10" fill="#6b7280">execution role</text>
+  <path d="M1200 474 H1282" class="api" marker-end="url(#c)"/>
+  <text x="1206" y="468" font-size="11" fill="#222">DB secret</text>
+  <text x="1206" y="488" font-size="10" fill="#6b7280">execution role</text>
+  <path d="M1200 604 H1282" class="api" marker-end="url(#c)"/>
+  <text x="1206" y="598" font-size="11" fill="#222">awslogs</text>
+  <text x="1206" y="618" font-size="10" fill="#6b7280">execution role</text>
+  <use href="#i-s3" x="1286" y="186" width="48" height="48"/>
+  <text x="1310" y="252" class="lbl">Amazon S3</text><text x="1310" y="267" class="sm" text-anchor="middle">frontend + book covers</text>
+  <use href="#i-ecr" x="1286" y="320" width="48" height="48"/>
+  <text x="1310" y="386" class="lbl">Amazon ECR</text><text x="1310" y="401" class="sm" text-anchor="middle">API image · immutable tags</text>
+  <use href="#i-secrets" x="1286" y="450" width="48" height="48"/>
+  <text x="1310" y="516" class="lbl">Secrets Manager</text><text x="1310" y="531" class="sm" text-anchor="middle">RDS-managed password</text>
+  <use href="#i-cw" x="1286" y="580" width="48" height="48"/>
+  <text x="1310" y="646" class="lbl">Amazon CloudWatch</text><text x="1310" y="661" class="sm" text-anchor="middle">logs · metrics · alarms</text>
+  <path d="M1310 668 V712" class="flow" marker-end="url(#a)"/>
+  <text x="1320" y="694" class="sm">alarm (CPU, 5xx)</text>
+  <use href="#i-sns" x="1286" y="716" width="48" height="48"/>
+  <text x="1310" y="782" class="lbl">Amazon SNS</text><text x="1310" y="797" class="sm" text-anchor="middle">alert topic</text>
+  <path d="M1310 803 V834" class="flow" marker-end="url(#a)"/>
+  <use href="#i-mail" x="1286" y="836" width="48" height="48"/>
+  <text x="1310" y="892" class="lbl">Ops email</text>
+  <rect x="30" y="960" width="340" height="280" rx="6" fill="#fff" stroke="#9db7e8" stroke-width="1.5"/>
+  <rect x="30" y="960" width="340" height="40" rx="6" fill="#e6eefb" stroke="#9db7e8" stroke-width="1.5"/>
+  <text x="200.0" y="986" text-anchor="middle" font-size="16" font-weight="700" fill="#2f6fe0">Request Flow</text>
+  <text x="48" y="1022" class="t">1. Route 53 resolves your domain (optional)</text>
+  <text x="48" y="1049" class="t">2. WAF filters → CloudFront (HTTPS)</text>
+  <text x="48" y="1076" class="t">3. Static UI + covers from S3 (OAC)</text>
+  <text x="48" y="1103" class="t">4. /api/* + secret header → ALB</text>
+  <text x="48" y="1130" class="t">5. ALB → Fargate task IP :3000</text>
+  <text x="48" y="1157" class="t">6. Task → RDS (password injected by ECS)</text>
+  <text x="48" y="1184" class="t">7. Logs → CloudWatch → alarms → SNS</text>
+  <rect x="390" y="960" width="340" height="280" rx="6" fill="#fff" stroke="#b8d9a0" stroke-width="1.5"/>
+  <rect x="390" y="960" width="340" height="40" rx="6" fill="#eef6e7" stroke="#b8d9a0" stroke-width="1.5"/>
+  <text x="560.0" y="986" text-anchor="middle" font-size="16" font-weight="700" fill="#3b7a17">Security Group Chain</text>
+  <text x="408" y="1022" class="t">• sg-alb: 80 from CloudFront prefix list</text>
+  <text x="408" y="1049" class="t">• sg-app: 3000 from sg-alb only (per task ENI)</text>
+  <text x="408" y="1076" class="t">• sg-db: 5432 from sg-app only</text>
+  <text x="408" y="1103" class="t">• DB subnets have no internet route</text>
+  <text x="408" y="1130" class="t">• Tasks: no public IP, egress via NAT</text>
+  <text x="408" y="1157" class="t">• No SSH: ECS Exec through IAM</text>
+  <text x="408" y="1184" class="t">• No long-lived keys: roles + OIDC</text>
+  <rect x="750" y="960" width="340" height="280" rx="6" fill="#fff" stroke="#f2c299" stroke-width="1.5"/>
+  <rect x="750" y="960" width="340" height="40" rx="6" fill="#fdf1e6" stroke="#f2c299" stroke-width="1.5"/>
+  <text x="920.0" y="986" text-anchor="middle" font-size="16" font-weight="700" fill="#c25700">Key AWS Services</text>
+  <text x="768" y="1022" class="t">• Route 53 · CloudFront · ACM · WAF</text>
+  <text x="768" y="1049" class="t">• VPC · IGW · NAT Gateway · ALB</text>
+  <text x="768" y="1076" class="t">• ECS Fargate · ECR · App Auto Scaling</text>
+  <text x="768" y="1103" class="t">• IAM: execution role + task role</text>
+  <text x="768" y="1130" class="t">• RDS PostgreSQL · Secrets Manager</text>
+  <text x="768" y="1157" class="t">• S3 · CloudWatch · SNS</text>
+  <text x="768" y="1184" class="t">• GitHub Actions (OIDC)</text>
+  <rect x="1110" y="960" width="360" height="280" rx="6" fill="#fff" stroke="#d0d4da" stroke-width="1.5"/>
+  <text x="1290" y="988" text-anchor="middle" font-size="16" font-weight="700" fill="#222">Legend</text>
+  <path d="M1140 1016 H1196" class="flow" marker-end="url(#a)"/>
+  <text x="1216" y="1020" class="t">Traffic flow / dependency</text>
+  <path d="M1140 1042 H1196" class="cicd" marker-end="url(#b)"/>
+  <text x="1216" y="1046" class="t">CI/CD deployment</text>
+  <path d="M1140 1068 H1196" class="api" marker-end="url(#c)"/>
+  <text x="1216" y="1072" class="t">AWS API calls / outbound</text>
+  <path d="M1140 1094 H1196" class="repl" marker-end="url(#d)"/>
+  <text x="1216" y="1098" class="t">Database replication</text>
+  <rect x="1140" y="1107" width="56" height="18" fill="#eef6e7" stroke="#cfe3bf"/>
+  <text x="1216" y="1120" class="t">Public subnet</text>
+  <rect x="1140" y="1133" width="56" height="18" fill="#edf3fc" stroke="#c9dbf5"/>
+  <text x="1216" y="1146" class="t">Private app subnet</text>
+  <rect x="1140" y="1159" width="56" height="18" fill="#f8f0fb" stroke="#e6cdee"/>
+  <text x="1216" y="1172" class="t">Isolated DB subnet</text>
+  <rect x="1140" y="1185" width="56" height="18" fill="none" stroke="#ed7100" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="1216" y="1198" class="t">ECS cluster</text>
+  <rect x="1140" y="1211" width="56" height="18" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="1216" y="1224" class="t">ECS service</text>
+</svg>

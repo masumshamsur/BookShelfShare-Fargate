@@ -1,0 +1,82 @@
+name: Test, build and deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "scripts/**"
+      - ".github/workflows/deploy.yml"
+  pull_request:
+    paths:
+      - "app/**"
+  workflow_dispatch:
+
+# id-token: write lets the job request a GitHub OIDC token, which AWS swaps for
+# temporary credentials (see docs/iam-explained.md, Situation 3).
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/backend/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+      # Prove the image still builds on every pull request (nothing is pushed here).
+      - name: Build the image (no push)
+        run: docker build -t bookshelf-api:ci .
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest # x86_64 runner = same CPU type as the X86_64 task definition
+    env:
+      IMAGE_TAG: ${{ github.sha }} # immutable tag: one commit, one image
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get temporary AWS credentials (OIDC, no stored keys)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # 1. Build + push. Tags are immutable, so a re-run of the same commit skips the push.
+      - name: Build and push image to ECR
+        run: |
+          REPO_NAME="${{ vars.ECR_REPOSITORY_URL }}"; REPO_NAME="${REPO_NAME#*/}"
+          if aws ecr describe-images --repository-name "$REPO_NAME" --image-ids imageTag="$IMAGE_TAG" > /dev/null 2>&1; then
+            echo "Image $IMAGE_TAG already in ECR, skipping build"
+          else
+            ./scripts/push-image.sh "${{ vars.ECR_REPOSITORY_URL }}" "$IMAGE_TAG" linux/amd64
+          fi
+
+      # 2-4. Render the task definition with the new image, register it, update the service
+      #      and wait for a stable rolling deployment (fails if the circuit breaker rolls back).
+      - name: Deploy to ECS
+        run: |
+          ./scripts/deploy-service.sh \
+            "${{ vars.ECS_CLUSTER }}" \
+            "${{ vars.ECS_SERVICE }}" \
+            "${{ vars.TASK_FAMILY }}" \
+            "${{ vars.ECR_REPOSITORY_URL }}:$IMAGE_TAG"
+
+      # 5. Frontend last, so the new UI only goes live once the new API is running.
+      - name: Deploy frontend to S3 + clear CloudFront cache
+        run: ./scripts/deploy-frontend.sh "${{ vars.WEB_BUCKET }}" "${{ vars.CF_DISTRIBUTION_ID }}"

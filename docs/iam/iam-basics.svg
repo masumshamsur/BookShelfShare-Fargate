@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 850" font-family="Helvetica, Arial, sans-serif">
+<title>IAM in one picture</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9d5b"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c4fff"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+<symbol id="i-iamrole" viewBox="0 0 48 48"><path fill="#dd344c" fill-rule="evenodd" d="M44.083 32.581a72.853 72.853 0 0 0-2.082.191l-.168.018c-1.765.182-3.763.387-4.714.257-.594-.085-1.688-.56-2.848-1.063-1.966-.852-4.414-1.914-6.627-2.084-3.046-.234-8.31.34-11.703 1.931-1.962-.088-3.782-.616-5.196-1.488a46 46 0 0 1-.012-.649c0-4.136 1.938-8.015 5.32-10.65a15.2 15.2 0 0 1 7.66-2.052c6.12 0 11.553 3.617 13.672 8.942h-.813c-.814 0-1.496.576-1.663 1.34l-.412-.156c-2.03-.783-4.813-1.854-8.031-1.663-4.705.276-7.02.56-8.843 1.08l.549 1.924c1.668-.477 3.868-.74 8.41-1.008 2.785-.158 5.338.818 7.195 1.533.395.153.752.286 1.09.407v.205c0 .939.766 1.704 1.705 1.704h3.647c.937 0 1.7-.762 1.704-1.698l.354-.032a176 176 0 0 0 1.595-.151l.21-.021zM9.799 34.249c-2.65.363-4.742.039-5.608-.496.525-.371 1.71-.89 2.544-1.254a44 44 0 0 0 2.16-1.004c1.154.879 2.583 1.538 4.165 1.931-.915.368-2.048.658-3.261.823M36.868 29.3h3.055v-1.366h-3.055zM26.586 13c8.368 0 15.396 6.295 16.43 14.492q-.43.042-.912.086l-.185.016a1.704 1.704 0 0 0-1.7-1.66h-.711c-2.201-6.477-8.576-10.942-15.795-10.942-2.674 0-5.29.612-7.641 1.775q.024-.022.046-.042A16.6 16.6 0 0 1 26.586 13m18.94 14.794a1.6 1.6 0 0 0-.497-.298C43.983 18.185 36.049 11 26.586 11a18.6 18.6 0 0 0-11.732 4.175 18.5 18.5 0 0 0-6.85 14.406c0 .041.004.082.004.123-.667.335-1.372.655-2.073.962-2.136.934-3.68 1.608-3.91 2.826-.057.309-.067.914.52 1.502 1.038 1.037 3.028 1.409 5.05 1.409.842 0 1.688-.064 2.474-.172 1.339-.182 3.839-.673 5.536-1.915 2.678-1.941 8.733-2.667 11.886-2.422 1.879.145 4.155 1.132 5.985 1.925 1.396.607 2.5 1.085 3.366 1.208 1.19.163 3.136-.037 5.195-.248l.173-.017a63 63 0 0 1 1.592-.151c.215-.021.428-.036.712-.056.88-.062 1.569-.8 1.569-1.68v-3.829c0-.478-.202-.934-.556-1.252"/></symbol>
+</defs>
+<rect width="1400" height="850" fill="#fff"/>
+<text x="700" y="50" font-size="28" font-weight="700" fill="#111" text-anchor="middle">IAM in one picture</text>
+<text x="700" y="80" font-size="15" font-weight="400" fill="#555" text-anchor="middle">Every AWS API call answers one question: is THIS principal allowed to do THIS action on THIS resource?</text>
+<rect x="40" y="115" width="330" height="220" rx="8" fill="#fff" stroke="#c9b5f5" stroke-width="1.5"/>
+<rect x="40" y="115" width="330" height="40" rx="8" fill="#f3eeff" stroke="#c9b5f5" stroke-width="1.5"/>
+<text x="205" y="141" font-size="16" font-weight="700" fill="#8c4fff" text-anchor="middle">1 · WHO is asking? (principal)</text>
+<circle cx="62" cy="178" r="5" fill="#8c4fff"/>
+<text x="76" y="182" font-size="14" font-weight="700" fill="#222" text-anchor="start">IAM user</text>
+<text x="76" y="198" font-size="12" font-weight="400" fill="#555" text-anchor="start">a person or script with long-term keys</text>
+<circle cx="62" cy="216" r="5" fill="#8c4fff"/>
+<text x="76" y="220" font-size="14" font-weight="700" fill="#222" text-anchor="start">IAM role</text>
+<text x="76" y="236" font-size="12" font-weight="400" fill="#555" text-anchor="start">temporary identity, assumed when needed</text>
+<circle cx="62" cy="254" r="5" fill="#8c4fff"/>
+<text x="76" y="258" font-size="14" font-weight="700" fill="#222" text-anchor="start">AWS service</text>
+<text x="76" y="274" font-size="12" font-weight="400" fill="#555" text-anchor="start">e.g. ecs-tasks.amazonaws.com, cloudfront…</text>
+<circle cx="62" cy="292" r="5" fill="#8c4fff"/>
+<text x="76" y="296" font-size="14" font-weight="700" fill="#222" text-anchor="start">Outside identity</text>
+<text x="76" y="312" font-size="12" font-weight="400" fill="#555" text-anchor="start">e.g. GitHub Actions through OIDC</text>
+<path d="M372 225 H466" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="419" y="214" font-size="12" font-weight="700" fill="#222" text-anchor="middle">API call</text>
+<text x="419" y="244" font-size="11" font-weight="400" fill="#444" text-anchor="middle" font-family="Menlo, Consolas, monospace">s3:PutObject</text>
+<text x="419" y="259" font-size="11" font-weight="400" fill="#444" text-anchor="middle" font-family="Menlo, Consolas, monospace">covers/dune.jpg</text>
+<rect x="470" y="115" width="440" height="220" rx="8" fill="#fff" stroke="#f2b8b8" stroke-width="1.5"/>
+<rect x="470" y="115" width="440" height="40" rx="8" fill="#fdecec" stroke="#f2b8b8" stroke-width="1.5"/>
+<text x="690" y="141" font-size="16" font-weight="700" fill="#d64545" text-anchor="middle">2 · IAM checks the policies</text>
+<rect x="490" y="170" width="195" height="145" rx="6" fill="#fffaf5" stroke="#f2c299" stroke-width="1.2"/>
+<text x="502" y="194" font-size="13" font-weight="700" fill="#222" text-anchor="start">Identity-based policy</text>
+<text x="502" y="214" font-size="12" font-weight="400" fill="#555" text-anchor="start">attached to the user / role</text>
+<text x="502" y="236" font-size="13" font-weight="400" fill="#222" text-anchor="start" font-style="italic">“What can I do?”</text>
+<text x="502" y="270" font-size="11" font-weight="400" fill="#c25700" text-anchor="start" font-family="Menlo, Consolas, monospace">Allow s3:PutObject</text>
+<text x="502" y="286" font-size="11" font-weight="400" fill="#c25700" text-anchor="start" font-family="Menlo, Consolas, monospace">on covers/*</text>
+<rect x="705" y="170" width="185" height="145" rx="6" fill="#fffaf5" stroke="#f2c299" stroke-width="1.2"/>
+<text x="717" y="194" font-size="13" font-weight="700" fill="#222" text-anchor="start">Resource-based policy</text>
+<text x="717" y="214" font-size="12" font-weight="400" fill="#555" text-anchor="start">attached to the resource</text>
+<text x="717" y="236" font-size="13" font-weight="400" fill="#222" text-anchor="start" font-style="italic">“Who may touch me?”</text>
+<text x="717" y="270" font-size="11" font-weight="400" fill="#c25700" text-anchor="start" font-family="Menlo, Consolas, monospace">S3 bucket policy,</text>
+<text x="717" y="286" font-size="11" font-weight="400" fill="#c25700" text-anchor="start" font-family="Menlo, Consolas, monospace">secret policy…</text>
+<path d="M912 225 H1006" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="959" y="214" font-size="12" font-weight="700" fill="#222" text-anchor="middle">result</text>
+<rect x="1010" y="115" width="350" height="220" rx="8" fill="#fff" stroke="#d0d4da" stroke-width="1.5"/>
+<rect x="1010" y="115" width="350" height="40" rx="8" fill="#f4f5f7" stroke="#d0d4da" stroke-width="1.5"/>
+<text x="1185" y="141" font-size="16" font-weight="700" fill="#222" text-anchor="middle">3 · Decision</text>
+<rect x="1030" y="170" width="310" height="62" rx="8" fill="#e9f7ef" stroke="#2e9d5b" stroke-width="1.5"/>
+<text x="1050" y="197" font-size="16" font-weight="700" fill="#2e9d5b" text-anchor="start">ALLOW</text>
+<text x="1050" y="218" font-size="12" font-weight="400" fill="#333" text-anchor="start">the call reaches S3, the file is saved</text>
+<rect x="1030" y="248" width="310" height="62" rx="8" fill="#fdecec" stroke="#d64545" stroke-width="1.5"/>
+<text x="1050" y="275" font-size="16" font-weight="700" fill="#d64545" text-anchor="start">DENY</text>
+<text x="1050" y="296" font-size="12" font-weight="400" fill="#333" text-anchor="start">AccessDenied error, nothing happens</text>
+<text x="40" y="392" font-size="19" font-weight="700" fill="#111" text-anchor="start">A ROLE is like a hotel key card</text>
+<rect x="40" y="408" width="470" height="236" rx="14" fill="#fff" stroke="#d64545" stroke-width="2"/>
+<path d="M40 422 a14 14 0 0 1 14 -14 h442 a14 14 0 0 1 14 14 v36 h-470 z" fill="#d64545"/>
+<circle cx="72" cy="433" r="15" fill="#fff"/>
+<use href="#i-iamrole" x="60.0" y="421.0" width="24" height="24"/>
+<text x="98" y="430" font-size="12" font-weight="700" fill="#fff" text-anchor="start">IAM ROLE</text>
+<text x="98" y="448" font-size="15" font-weight="700" fill="#fff" text-anchor="start" font-family="Menlo, Consolas, monospace">bookshelf-ecs-task</text>
+<text x="62" y="488" font-size="12" font-weight="700" fill="#d64545" text-anchor="start">TRUST POLICY</text>
+<text x="170" y="488" font-size="14" font-weight="700" fill="#222" text-anchor="start">Who may pick up this card?</text>
+<text x="62" y="512" font-size="12" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace">Principal: { &quot;Service&quot;: &quot;ecs-tasks.amazonaws.com&quot; }</text>
+<text x="62" y="532" font-size="12" font-weight="400" fill="#555" text-anchor="start">→ only ECS tasks can use this role</text>
+<path d="M56 552 H494" stroke="#f2b8b8" stroke-dasharray="5 4"/>
+<text x="62" y="578" font-size="12" font-weight="700" fill="#d64545" text-anchor="start">PERMISSION POLICY</text>
+<text x="200" y="578" font-size="14" font-weight="700" fill="#222" text-anchor="start">Which doors does it open?</text>
+<text x="62" y="602" font-size="12" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace">s3:PutObject  → covers/*</text>
+<text x="62" y="622" font-size="12" font-weight="400" fill="#333" text-anchor="start" font-family="Menlo, Consolas, monospace">ssmmessages:* → ECS Exec shell</text>
+<rect x="560" y="408" width="800" height="236" rx="8" fill="#fff" stroke="#d0d4da" stroke-width="1.5"/>
+<text x="580" y="432" font-size="12" font-weight="700" fill="#777" text-anchor="start">IAM word</text>
+<text x="790" y="432" font-size="12" font-weight="700" fill="#777" text-anchor="start">Hotel analogy</text>
+<rect x="561" y="442" width="798" height="40" fill="#f7f8fa"/>
+<text x="580" y="467" font-size="14" font-weight="700" fill="#222" text-anchor="start">IAM user</text>
+<text x="790" y="467" font-size="14" font-weight="400" fill="#333" text-anchor="start">Staff badge (password / access keys): permanent, can leak</text>
+<text x="580" y="507" font-size="14" font-weight="700" fill="#222" text-anchor="start">IAM role</text>
+<text x="790" y="507" font-size="14" font-weight="400" fill="#333" text-anchor="start">Guest key card from the front desk: expires on its own</text>
+<rect x="561" y="522" width="798" height="40" fill="#f7f8fa"/>
+<text x="580" y="547" font-size="14" font-weight="700" fill="#222" text-anchor="start">Trust policy</text>
+<text x="790" y="547" font-size="14" font-weight="400" fill="#333" text-anchor="start">Front-desk rule: who is allowed to receive this card</text>
+<text x="580" y="587" font-size="14" font-weight="700" fill="#222" text-anchor="start">Permission policy</text>
+<text x="790" y="587" font-size="14" font-weight="400" fill="#333" text-anchor="start">The list of doors this card opens</text>
+<rect x="561" y="602" width="798" height="40" fill="#f7f8fa"/>
+<text x="580" y="627" font-size="14" font-weight="700" fill="#222" text-anchor="start">STS · AssumeRole</text>
+<text x="790" y="627" font-size="14" font-weight="400" fill="#333" text-anchor="start">The front desk that hands out the card</text>
+<text x="40" y="690" font-size="19" font-weight="700" fill="#111" text-anchor="start">Rules of thumb</text>
+<rect x="40" y="706" width="320" height="120" rx="10" fill="#fff" stroke="#8c4fff" stroke-width="1.5"/>
+<circle cx="68" cy="734" r="15" fill="#8c4fff"/>
+<text x="68" y="739" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="92" y="739" font-size="16" font-weight="700" fill="#8c4fff" text-anchor="start">People</text>
+<text x="58" y="772" font-size="14" font-weight="400" fill="#222" text-anchor="start">Sign in as yourself (IAM Identity</text><text x="58" y="792" font-size="14" font-weight="400" fill="#222" text-anchor="start">Center, or an IAM user with MFA). Never</text><text x="58" y="812" font-size="14" font-weight="400" fill="#222" text-anchor="start">share logins.</text>
+<rect x="373" y="706" width="320" height="120" rx="10" fill="#fff" stroke="#c25700" stroke-width="1.5"/>
+<circle cx="401" cy="734" r="15" fill="#c25700"/>
+<text x="401" y="739" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="425" y="739" font-size="16" font-weight="700" fill="#c25700" text-anchor="start">Code running on AWS</text>
+<text x="391" y="772" font-size="14" font-weight="400" fill="#222" text-anchor="start">Give the service a ROLE (ECS task</text><text x="391" y="792" font-size="14" font-weight="400" fill="#222" text-anchor="start">role, Lambda role…). No access keys</text><text x="391" y="812" font-size="14" font-weight="400" fill="#222" text-anchor="start">in code.</text>
+<rect x="706" y="706" width="320" height="120" rx="10" fill="#fff" stroke="#2f6fe0" stroke-width="1.5"/>
+<circle cx="734" cy="734" r="15" fill="#2f6fe0"/>
+<text x="734" y="739" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="758" y="739" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="start">Systems outside AWS</text>
+<text x="724" y="772" font-size="14" font-weight="400" fill="#222" text-anchor="start">Use OIDC federation to a role (GitHub</text><text x="724" y="792" font-size="14" font-weight="400" fill="#222" text-anchor="start">Actions). No keys stored in GitHub.</text>
+<rect x="1039" y="706" width="320" height="120" rx="10" fill="#fff" stroke="#2e9d5b" stroke-width="1.5"/>
+<circle cx="1067" cy="734" r="15" fill="#2e9d5b"/>
+<text x="1067" y="739" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1091" y="739" font-size="16" font-weight="700" fill="#2e9d5b" text-anchor="start">Least privilege</text>
+<text x="1057" y="772" font-size="14" font-weight="400" fill="#222" text-anchor="start">Start from nothing. Allow only the</text><text x="1057" y="792" font-size="14" font-weight="400" fill="#222" text-anchor="start">actions and the exact resources the code</text><text x="1057" y="812" font-size="14" font-weight="400" fill="#222" text-anchor="start">uses.</text>
+</svg>

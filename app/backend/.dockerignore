@@ -1,0 +1,10 @@
+# Keep the build context small and secrets out of the image
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+test
+Dockerfile
+.dockerignore
+.DS_Store

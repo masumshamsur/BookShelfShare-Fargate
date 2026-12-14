@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 890" font-family="Helvetica, Arial, sans-serif">
+  <title>Two roles, one task: task execution role vs task role</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a4c"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dd344c"/></marker>
+    <style>
+      .t{font-size:13px;fill:#222}
+      .tb{font-size:14px;font-weight:700;fill:#222}
+      .lbl{font-size:13px;font-weight:600;fill:#222;text-anchor:middle}
+      .sm{font-size:12px;fill:#444}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#333}
+      .flow{stroke:#222;stroke-width:1.8;fill:none}
+      .cicd{stroke:#2f6fe0;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+      .api{stroke:#6b7280;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+      .repl{stroke:#a21caf;stroke-width:1.8;fill:none;stroke-dasharray:5 3}
+    </style>
+<symbol id="i-iamrole" viewBox="0 0 48 48"><path fill="#dd344c" fill-rule="evenodd" d="M44.083 32.581a72.853 72.853 0 0 0-2.082.191l-.168.018c-1.765.182-3.763.387-4.714.257-.594-.085-1.688-.56-2.848-1.063-1.966-.852-4.414-1.914-6.627-2.084-3.046-.234-8.31.34-11.703 1.931-1.962-.088-3.782-.616-5.196-1.488a46 46 0 0 1-.012-.649c0-4.136 1.938-8.015 5.32-10.65a15.2 15.2 0 0 1 7.66-2.052c6.12 0 11.553 3.617 13.672 8.942h-.813c-.814 0-1.496.576-1.663 1.34l-.412-.156c-2.03-.783-4.813-1.854-8.031-1.663-4.705.276-7.02.56-8.843 1.08l.549 1.924c1.668-.477 3.868-.74 8.41-1.008 2.785-.158 5.338.818 7.195 1.533.395.153.752.286 1.09.407v.205c0 .939.766 1.704 1.705 1.704h3.647c.937 0 1.7-.762 1.704-1.698l.354-.032a176 176 0 0 0 1.595-.151l.21-.021zM9.799 34.249c-2.65.363-4.742.039-5.608-.496.525-.371 1.71-.89 2.544-1.254a44 44 0 0 0 2.16-1.004c1.154.879 2.583 1.538 4.165 1.931-.915.368-2.048.658-3.261.823M36.868 29.3h3.055v-1.366h-3.055zM26.586 13c8.368 0 15.396 6.295 16.43 14.492q-.43.042-.912.086l-.185.016a1.704 1.704 0 0 0-1.7-1.66h-.711c-2.201-6.477-8.576-10.942-15.795-10.942-2.674 0-5.29.612-7.641 1.775q.024-.022.046-.042A16.6 16.6 0 0 1 26.586 13m18.94 14.794a1.6 1.6 0 0 0-.497-.298C43.983 18.185 36.049 11 26.586 11a18.6 18.6 0 0 0-11.732 4.175 18.5 18.5 0 0 0-6.85 14.406c0 .041.004.082.004.123-.667.335-1.372.655-2.073.962-2.136.934-3.68 1.608-3.91 2.826-.057.309-.067.914.52 1.502 1.038 1.037 3.028 1.409 5.05 1.409.842 0 1.688-.064 2.474-.172 1.339-.182 3.839-.673 5.536-1.915 2.678-1.941 8.733-2.667 11.886-2.422 1.879.145 4.155 1.132 5.985 1.925 1.396.607 2.5 1.085 3.366 1.208 1.19.163 3.136-.037 5.195-.248l.173-.017a63 63 0 0 1 1.592-.151c.215-.021.428-.036.712-.056.88-.062 1.569-.8 1.569-1.68v-3.829c0-.478-.202-.934-.556-1.252"/></symbol>
+<symbol id="i-ecs" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#ed7100" d="M0 0h64v64H0z"/><path fill="#fff" d="m50 36.382-6-3V25a1 1 0 0 0-.515-.874L35 19.412V12.75l15 8.822zm1.507-16.244-17-10a1.001 1.001 0 0 0-1.507.863v9c0 .362.197.697.515.873L42 25.588V34c0 .38.214.725.553.895l8 4a1 1 0 0 0 .972-.044c.295-.183.475-.504.475-.85V21c0-.355-.188-.683-.493-.863M32 51.828 15 41.439V21.554l14-8.75v6.642l-7.53 4.706A1 1 0 0 0 21 25v13a1 1 0 0 0 .485.857l10 6a1 1 0 0 0 .994.021l10.509-5.732 5.047 2.883zm18.496-10.696-7-4a1 1 0 0 0-.975-.01l-10.498 5.726L23 37.434v-11.88l7.53-4.706A1 1 0 0 0 31 20v-9a1 1 0 0 0-1.53-.847l-16 10A1 1 0 0 0 13 21v21c0 .348.182.671.479.854l18 11a1 1 0 0 0 1.042 0l18-11a1 1 0 0 0-.025-1.722"/></g></symbol>
+<symbol id="i-ecr" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#ed7100" d="M0 0h64v64H0z"/><path fill="#fff" d="M30.726 29.922c-.447.26-.726.745-.726 1.263v20.35l-15-8.677V23.01l17.172-9.933 14.916 7.38zm18.978-9.502c0-.518-.278-1-.783-1.288l-16.042-7.936a1.45 1.45 0 0 0-1.451-.002l-17.699 10.24c-.449.259-.729.743-.729 1.263v20.476c0 .518.279 1.001.728 1.262l16.088 9.306a1.45 1.45 0 0 0 1.456.001c.449-.259.728-.743.728-1.263v-20.98l16.978-9.821c.448-.259.726-.74.726-1.258M50 42.941l-12.996 8.592V44.41l6.599-4.994c.25-.19.397-.486.397-.8V30.48l6-3.474zm1.273-18.142a1.45 1.45 0 0 0-1.456 0l-6.938 4.014c-.24.13-.879.475-.879 1.217v8.087l-6.337 4.796a1.47 1.47 0 0 0-.659 1.221v8.412c0 .52.28 1.004.729 1.264.218.125.462.19.712.19.264 0 .537-.072.794-.222l14.036-9.28c.447-.26.725-.744.725-1.262V26.063c0-.52-.279-1.004-.727-1.264"/></g></symbol>
+<symbol id="i-cw" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#e7157b" d="M0 0h64v64H0z"/><path fill="#fff" d="M42.184 39.381a4.095 4.095 0 0 0-8.189 0 4.095 4.095 0 0 0 8.189 0m2 0c0 3.353-2.734 6.081-6.095 6.081s-6.094-2.728-6.094-6.08c0-3.354 2.734-6.082 6.094-6.082s6.095 2.728 6.095 6.081m6.559 10.235-4.897-4.4a10 10 0 0 1-1.061 1.19l4.886 4.397a.806.806 0 0 0 1.131-.059.8.8 0 0 0-.059-1.128m-12.654-2.524c4.262 0 7.729-3.46 7.729-7.71 0-4.252-3.467-7.711-7.729-7.711-4.26 0-7.727 3.459-7.727 7.71s3.467 7.71 7.727 7.71m13.992 1.042a2.796 2.796 0 0 1 .207 3.946c-.553.61-1.317.92-2.083.92a2.8 2.8 0 0 1-1.872-.713l-5.161-4.646a9.67 9.67 0 0 1-5.083 1.446c-5.364 0-9.727-4.354-9.727-9.706s4.363-9.706 9.727-9.706c5.365 0 9.729 4.354 9.729 9.706a9.6 9.6 0 0 1-.921 4.095zM17.697 23.538c0 .401.023.8.07 1.185a.997.997 0 0 1-.806 1.101C15.084 26.308 12 27.772 12 32.157c0 3.323 1.836 5.157 3.377 6.11.672.423 1.263.638 1.761.643h8.989v1.996h-9c-.884-.01-1.827-.329-2.81-.947C12.708 38.964 10 36.62 10 32.157c0-5.27 3.526-7.293 5.71-8.04a14 14 0 0 1-.013-.579c0-4.378 2.976-8.916 6.924-10.56 4.611-1.927 9.498-.971 13.066 2.556 1.047 1.033 1.917 2.274 2.598 3.702a5.3 5.3 0 0 1 3.174-1.061c2.415 0 5.128 1.793 5.663 5.715C50.58 24.722 54 27.278 54 32.217c0 2.89-1.136 5.24-3.287 6.792l-1.172-1.616C51.173 36.214 52 34.473 52 32.217c0-4.978-4.189-6.217-5.99-6.519a.996.996 0 0 1-.824-1.127c-.255-3.04-2.045-4.401-3.727-4.401-1.057 0-2.05.516-2.725 1.416a.999.999 0 0 1-1.741-.26c-.634-1.752-1.547-3.223-2.712-4.375-1.43-1.411-5.348-4.444-10.89-2.132-3.193 1.33-5.694 5.16-5.694 8.72"/></g></symbol>
+<symbol id="i-secrets" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="13" y="22" width="22" height="16" rx="2"/><path d="M18 22v-5a6 6 0 0 1 12 0v5M24 30v4"/></g><circle cx="24" cy="29" r="2.2" fill="#fff"/></symbol>
+<symbol id="i-container" viewBox="0 0 48 48"><path fill="#ed7100" fill-rule="evenodd" d="M38.725 33.735h2V14.497h-2zm-5.246 0h2V14.497h-2zm-5.247 0h2V14.497h-2zm-5.246 0h2V14.497h-2zm-5.247 0h2V14.497h-2zm-5.246 0h2V14.497h-2zm-5.247 0h2V14.497h-2zm-3.247 2.497h39.973V12H3.999zM44.972 10H3a1 1 0 0 0-1 1v26.233a1 1 0 0 0 1 1h41.972a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1"/></symbol>
+<symbol id="i-s3" viewBox="0 0 48 48"><rect width="48" height="48" rx="4" fill="#7AA116"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="14" rx="12" ry="4"/><path d="M12 14l3 21c0 2 4 3.5 9 3.5s9-1.5 9-3.5l3-21"/></g></symbol>
+  </defs>
+  <rect width="1400" height="890" fill="#fff"/>
+  <text x="700" y="45" text-anchor="middle" font-size="28" font-weight="700" fill="#111">Two roles, one task: execution role vs task role</text>
+  <text x="700" y="74" text-anchor="middle" font-size="15" fill="#333">Both roles trust ecs-tasks.amazonaws.com. What differs is WHO uses the keys, and WHEN.</text>
+  <rect x="30" y="100" width="655" height="425" rx="8" fill="#fff" stroke="#c25700" stroke-width="1.6"/>
+  <path d="M30 108 a8 8 0 0 1 8 -8 h639 a8 8 0 0 1 8 8 v42 h-655 z" fill="#c25700"/>
+  <circle cx="61" cy="125" r="18" fill="#fff"/>
+  <use href="#i-iamrole" x="47" y="111" width="28" height="28"/>
+  <text x="88" y="122" font-size="13" font-weight="700" fill="#fff">①  TASK EXECUTION ROLE</text>
+  <text x="88" y="141" font-size="15" font-weight="700" fill="#fff" font-family="Menlo, Consolas, monospace">bookshelf-ecs-task-execution</text>
+  <text x="50" y="176" font-size="13" font-weight="700" fill="#c25700">Worn by</text>
+  <text x="130" y="176" font-size="13" fill="#222">ECS itself (the Fargate agent), never your code</text>
+  <text x="50" y="198" font-size="13" font-weight="700" fill="#c25700">When</text>
+  <text x="130" y="198" font-size="13" fill="#222">while the task starts, and to ship logs while it runs</text>
+  <text x="50" y="220" font-size="13" font-weight="700" fill="#c25700">Trust</text>
+  <text x="130" y="220" class="mono">ecs-tasks.amazonaws.com</text>
+  <rect x="42" y="242" width="631" height="270" rx="6" fill="#fdf6ee" stroke="none"/>
+  <use href="#i-ecs" x="72" y="345" width="60" height="60"/>
+  <text x="102" y="425" class="lbl">ECS agent</text>
+  <text x="102" y="441" class="sm" text-anchor="middle">(Fargate)</text>
+  <path d="M138 375 C 260 375, 280 285, 386 285" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <path d="M138 375 C 260 375, 280 375, 386 375" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <path d="M138 375 C 260 375, 280 465, 386 465" fill="none" stroke="#c25700" stroke-width="1.8" marker-end="url(#e)"/>
+  <use href="#i-ecr" x="392" y="261" width="48" height="48"/>
+  <text x="452" y="276" font-size="13" font-weight="700" fill="#222">Amazon ECR</text>
+  <text x="452" y="293" class="mono">ecr:BatchGetImage</text>
+  <text x="452" y="309" font-size="12" fill="#555">pull the image</text>
+  <use href="#i-cw" x="392" y="351" width="48" height="48"/>
+  <text x="452" y="366" font-size="13" font-weight="700" fill="#222">CloudWatch Logs</text>
+  <text x="452" y="383" class="mono">logs:PutLogEvents</text>
+  <text x="452" y="399" font-size="12" fill="#555">stdout → log stream</text>
+  <use href="#i-secrets" x="392" y="441" width="48" height="48"/>
+  <text x="452" y="456" font-size="13" font-weight="700" fill="#222">Secrets Manager</text>
+  <text x="452" y="473" class="mono">GetSecretValue</text>
+  <text x="452" y="489" font-size="12" fill="#555">inject DB_PASSWORD env var</text>
+  <rect x="715" y="100" width="655" height="425" rx="8" fill="#fff" stroke="#2f6fe0" stroke-width="1.6"/>
+  <path d="M715 108 a8 8 0 0 1 8 -8 h639 a8 8 0 0 1 8 8 v42 h-655 z" fill="#2f6fe0"/>
+  <circle cx="746" cy="125" r="18" fill="#fff"/>
+  <use href="#i-iamrole" x="732" y="111" width="28" height="28"/>
+  <text x="773" y="122" font-size="13" font-weight="700" fill="#fff">②  TASK ROLE</text>
+  <text x="773" y="141" font-size="15" font-weight="700" fill="#fff" font-family="Menlo, Consolas, monospace">bookshelf-ecs-task</text>
+  <text x="735" y="176" font-size="13" font-weight="700" fill="#2f6fe0">Worn by</text>
+  <text x="815" y="176" font-size="13" fill="#222">your app code in the container (AWS SDK finds the keys)</text>
+  <text x="735" y="198" font-size="13" font-weight="700" fill="#2f6fe0">When</text>
+  <text x="815" y="198" font-size="13" fill="#222">the whole time the app runs</text>
+  <text x="735" y="220" font-size="13" font-weight="700" fill="#2f6fe0">Trust</text>
+  <text x="815" y="220" class="mono">ecs-tasks.amazonaws.com</text>
+  <rect x="727" y="242" width="631" height="270" rx="6" fill="#f1f6fd" stroke="none"/>
+  <use href="#i-container" x="757" y="345" width="60" height="60"/>
+  <text x="787" y="425" class="lbl">api container</text>
+  <text x="787" y="441" class="sm" text-anchor="middle">Node.js · AWS SDK</text>
+  <path d="M823 375 C 945 375, 965 285, 1071 285" fill="none" stroke="#2f6fe0" stroke-width="1.8" marker-end="url(#b)"/>
+  <path d="M823 375 C 945 375, 965 375, 1071 375" fill="none" stroke="#2f6fe0" stroke-width="1.8" marker-end="url(#b)"/>
+  <path d="M823 375 C 945 375, 965 465, 1071 465" fill="none" stroke="#dd344c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <g stroke="#dd344c" stroke-width="3" stroke-linecap="round"><path d="M985 436 l14 14 M999 436 l-14 14"/></g>
+  <use href="#i-s3" x="1077" y="261" width="48" height="48"/>
+  <text x="1137" y="276" font-size="13" font-weight="700" fill="#222">Amazon S3</text>
+  <text x="1137" y="293" class="mono">s3:PutObject covers/*</text>
+  <text x="1137" y="309" font-size="12" fill="#555">sign cover upload URLs</text>
+  <g transform="translate(1077,351)"><rect width="48" height="48" rx="4" fill="#232f3e"/><path d="M12 17l8 7-8 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 32h13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+  <text x="1137" y="366" font-size="13" font-weight="700" fill="#222">ECS Exec shell</text>
+  <text x="1137" y="383" class="mono">ssmmessages:*</text>
+  <text x="1137" y="399" font-size="12" fill="#555">aws ecs execute-command</text>
+  <use href="#i-secrets" x="1077" y="441" width="48" height="48"/>
+  <text x="1137" y="456" font-size="13" font-weight="700" fill="#222">Secrets Manager</text>
+  <text x="1137" y="473" class="mono">no permission</text>
+  <text x="1137" y="489" font-size="12" fill="#dd344c">AccessDenied: the app never</text>
+  <text x="1137" y="505" font-size="12" fill="#dd344c">reads the secret itself</text>
+  <text x="30" y="570" font-size="18" font-weight="700" fill="#111">What happens when ECS starts one task</text>
+  <rect x="30" y="588" width="200" height="66" rx="6" fill="#f4f5f7" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="130" y="616" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Service needs a task</text>
+  <text x="130" y="637" font-size="12" fill="#555" text-anchor="middle">ECS places it on Fargate</text>
+  <path d="M232 621 H254" class="flow" marker-end="url(#a)"/>
+  <rect x="256" y="588" width="200" height="66" rx="6" fill="#fdf1e6" stroke="#c25700" stroke-width="1.5"/>
+  <text x="356" y="616" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Pull image from ECR</text>
+  <text x="356" y="637" font-size="12" fill="#c25700" text-anchor="middle">① execution role</text>
+  <path d="M458 621 H480" class="flow" marker-end="url(#a)"/>
+  <rect x="482" y="588" width="200" height="66" rx="6" fill="#fdf1e6" stroke="#c25700" stroke-width="1.5"/>
+  <text x="582" y="616" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Create log stream</text>
+  <text x="582" y="637" font-size="12" fill="#c25700" text-anchor="middle">① execution role</text>
+  <path d="M684 621 H706" class="flow" marker-end="url(#a)"/>
+  <rect x="708" y="588" width="200" height="66" rx="6" fill="#fdf1e6" stroke="#c25700" stroke-width="1.5"/>
+  <text x="808" y="616" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Read DB secret,</text>
+  <text x="808" y="637" font-size="12" fill="#c25700" text-anchor="middle">set DB_PASSWORD · ①</text>
+  <path d="M910 621 H932" class="flow" marker-end="url(#a)"/>
+  <rect x="934" y="588" width="200" height="66" rx="6" fill="#f4f5f7" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="1034" y="616" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Container starts</text>
+  <text x="1034" y="637" font-size="12" fill="#555" text-anchor="middle">node src/server.js</text>
+  <path d="M1136 621 H1158" class="flow" marker-end="url(#a)"/>
+  <rect x="1160" y="588" width="200" height="66" rx="6" fill="#edf3fc" stroke="#2f6fe0" stroke-width="1.5"/>
+  <text x="1260" y="616" font-size="14" font-weight="700" fill="#222" text-anchor="middle">App signs S3 URL</text>
+  <text x="1260" y="637" font-size="12" fill="#2f6fe0" text-anchor="middle">② task role</text>
+  <rect x="30" y="690" width="433" height="170" rx="8" fill="#fff" stroke="#dd344c" stroke-width="1.5"/>
+  <text x="50" y="722" font-size="16" font-weight="700" fill="#dd344c">Hotel key cards</text>
+  <text x="50" y="752" font-size="13" fill="#222">Execution role = the STAFF key. Housekeeping uses</text>
+  <text x="50" y="774" font-size="13" fill="#222">it to prepare your room: bring the luggage (image),</text>
+  <text x="50" y="796" font-size="13" fill="#222">stock the minibar (password), keep the logbook.</text>
+  <text x="50" y="818" font-size="13" fill="#222">Task role = the GUEST key you use once inside.</text>
+  <rect x="483" y="690" width="433" height="170" rx="8" fill="#fff" stroke="#2f6fe0" stroke-width="1.5"/>
+  <text x="503" y="722" font-size="16" font-weight="700" fill="#2f6fe0">How to remember</text>
+  <text x="503" y="752" font-size="13" fill="#222">Does ECS need it to START my container?</text>
+  <text x="503" y="774" font-size="13" fill="#222">→ execution role (ECR, logs, secrets)</text>
+  <text x="503" y="796" font-size="13" fill="#222">Does my CODE call it while it runs?</text>
+  <text x="503" y="818" font-size="13" fill="#222">→ task role (here: S3 covers, ECS Exec)</text>
+  <rect x="936" y="690" width="433" height="170" rx="8" fill="#fff" stroke="#1f8a4c" stroke-width="1.5"/>
+  <text x="956" y="722" font-size="16" font-weight="700" fill="#1f8a4c">Why two roles?</text>
+  <text x="956" y="752" font-size="13" fill="#222">If the app is ever hacked, the attacker holds only</text>
+  <text x="956" y="774" font-size="13" fill="#222">the task role: upload covers, nothing else.</text>
+  <text x="956" y="796" font-size="13" fill="#222">The DB secret, the registry and the log groups</text>
+  <text x="956" y="818" font-size="13" fill="#222">stay out of reach.</text>
+</svg>

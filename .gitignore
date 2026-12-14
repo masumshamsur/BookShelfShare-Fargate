@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tfplan
+# .terraform.lock.hcl is intentionally NOT ignored: commit it so everyone uses the same provider versions
+
+# Node
+node_modules/
+.env
+
+# Build output
+build/
+
+# Local editor settings
+.vscode/
+.idea/
+
+# macOS
+.DS_Store

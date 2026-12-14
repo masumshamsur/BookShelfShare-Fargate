@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 810" font-family="Helvetica, Arial, sans-serif">
+<title>Reading an IAM policy</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fe0"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9d5b"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c4fff"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c25700"/></marker>
+
+</defs>
+<rect width="1400" height="810" fill="#fff"/>
+<text x="700" y="50" font-size="28" font-weight="700" fill="#111" text-anchor="middle">Reading a policy</text>
+<text x="700" y="80" font-size="15" font-weight="400" fill="#555" text-anchor="middle">A policy is a list of statements. Each statement says: Effect + Action + Resource (+ optional Condition).</text>
+<rect x="40" y="110" width="700" height="440" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="64" y="150" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#cbd5e1">{</tspan></text>
+<text x="64" y="178" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &quot;Version&quot;</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#fcd34d">&quot;2012-10-17&quot;</tspan><tspan fill="#cbd5e1">,</tspan></text>
+<text x="64" y="206" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &quot;Statement&quot;</tspan><tspan fill="#cbd5e1">: [</tspan></text>
+<text x="64" y="234" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#cbd5e1">    {</tspan></text>
+<text x="64" y="262" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">      &quot;Sid&quot;</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#fcd34d">&quot;UploadBookCovers&quot;</tspan><tspan fill="#cbd5e1">,</tspan></text>
+<text x="64" y="290" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">      &quot;Effect&quot;</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#fcd34d">&quot;Allow&quot;</tspan><tspan fill="#cbd5e1">,</tspan></text>
+<text x="64" y="318" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">      &quot;Action&quot;</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#fcd34d">&quot;s3:PutObject&quot;</tspan><tspan fill="#cbd5e1">,</tspan></text>
+<text x="64" y="346" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">      &quot;Resource&quot;</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#fcd34d">&quot;arn:aws:s3:::bookshelf-ecs-web-…/covers/*&quot;</tspan><tspan fill="#cbd5e1">,</tspan></text>
+<text x="64" y="374" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">      &quot;Condition&quot;</tspan><tspan fill="#cbd5e1">: {</tspan></text>
+<text x="64" y="402" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#7dd3fc">        &quot;StringEquals&quot;</tspan><tspan fill="#cbd5e1">: { </tspan><tspan fill="#7dd3fc">&quot;aws:RequestedRegion&quot;</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#fcd34d">&quot;us-east-1&quot;</tspan><tspan fill="#cbd5e1"> }</tspan></text>
+<text x="64" y="430" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#cbd5e1">      }</tspan></text>
+<text x="64" y="458" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#cbd5e1">    }</tspan></text>
+<text x="64" y="486" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#cbd5e1">  ]</tspan></text>
+<text x="64" y="514" font-size="15" font-family="Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#cbd5e1">}</tspan></text>
+<rect x="790" y="110" width="570" height="76" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="790" y="110" width="8" height="76" rx="3" fill="#64748b"/>
+<text x="814" y="136" font-size="16" font-weight="700" fill="#64748b" text-anchor="start">Sid</text>
+<text x="814" y="158" font-size="13" font-weight="400" fill="#222" text-anchor="start">Just a label for humans. Optional.</text>
+<path d="M742 257 C765 257 765 148 788 148" fill="none" stroke="#64748b" stroke-width="1.6"/>
+<circle cx="742" cy="257" r="3.5" fill="#64748b"/>
+<rect x="790" y="200" width="570" height="76" rx="8" fill="#fff" stroke="#2e9d5b" stroke-width="1.5"/>
+<rect x="790" y="200" width="8" height="76" rx="3" fill="#2e9d5b"/>
+<text x="814" y="226" font-size="16" font-weight="700" fill="#2e9d5b" text-anchor="start">Effect</text>
+<text x="814" y="248" font-size="13" font-weight="400" fill="#222" text-anchor="start">Allow or Deny. If any statement says Deny, Deny wins.</text>
+<path d="M742 285 C765 285 765 238 788 238" fill="none" stroke="#2e9d5b" stroke-width="1.6"/>
+<circle cx="742" cy="285" r="3.5" fill="#2e9d5b"/>
+<rect x="790" y="290" width="570" height="76" rx="8" fill="#fff" stroke="#c25700" stroke-width="1.5"/>
+<rect x="790" y="290" width="8" height="76" rx="3" fill="#c25700"/>
+<text x="814" y="316" font-size="16" font-weight="700" fill="#c25700" text-anchor="start">Action</text>
+<text x="814" y="338" font-size="13" font-weight="400" fill="#222" text-anchor="start">The API call, written service:Operation. Wildcards like s3:* allow</text><text x="814" y="357" font-size="13" font-weight="400" fill="#222" text-anchor="start">every S3 call, so avoid them.</text>
+<path d="M742 313 C765 313 765 328 788 328" fill="none" stroke="#c25700" stroke-width="1.6"/>
+<circle cx="742" cy="313" r="3.5" fill="#c25700"/>
+<rect x="790" y="380" width="570" height="76" rx="8" fill="#fff" stroke="#2f6fe0" stroke-width="1.5"/>
+<rect x="790" y="380" width="8" height="76" rx="3" fill="#2f6fe0"/>
+<text x="814" y="406" font-size="16" font-weight="700" fill="#2f6fe0" text-anchor="start">Resource</text>
+<text x="814" y="428" font-size="13" font-weight="400" fill="#222" text-anchor="start">The ARN of the exact thing. &quot;*&quot; means everything: avoid it whenever</text><text x="814" y="447" font-size="13" font-weight="400" fill="#222" text-anchor="start">you can.</text>
+<path d="M742 341 C765 341 765 418 788 418" fill="none" stroke="#2f6fe0" stroke-width="1.6"/>
+<circle cx="742" cy="341" r="3.5" fill="#2f6fe0"/>
+<rect x="790" y="470" width="570" height="76" rx="8" fill="#fff" stroke="#8c4fff" stroke-width="1.5"/>
+<rect x="790" y="470" width="8" height="76" rx="3" fill="#8c4fff"/>
+<text x="814" y="496" font-size="16" font-weight="700" fill="#8c4fff" text-anchor="start">Condition</text>
+<text x="814" y="518" font-size="13" font-weight="400" fill="#222" text-anchor="start">Optional extra checks: source ARN, region, IP address, MFA, tags…</text>
+<path d="M742 369 C765 369 765 508 788 508" fill="none" stroke="#8c4fff" stroke-width="1.6"/>
+<circle cx="742" cy="369" r="3.5" fill="#8c4fff"/>
+<rect x="40" y="572" width="700" height="150" rx="10" fill="#fffbeb" stroke="#f2c94c" stroke-width="1.5"/>
+<text x="60" y="600" font-size="16" font-weight="700" fill="#8a6100" text-anchor="start">Where is the “WHO” (Principal)?</text>
+<text x="60" y="626" font-size="13" font-weight="400" fill="#222" text-anchor="start">Not in this policy. This is an identity-based policy, so the WHO is whoever it is</text><text x="60" y="645" font-size="13" font-weight="400" fill="#222" text-anchor="start">attached to (here: the ECS task role). Resource-based policies (bucket policy) and</text><text x="60" y="664" font-size="13" font-weight="400" fill="#222" text-anchor="start">trust policies DO have a &quot;Principal&quot; line, because they live on the resource and must</text><text x="60" y="683" font-size="13" font-weight="400" fill="#222" text-anchor="start">say who is allowed in.</text>
+<text x="790" y="586" font-size="16" font-weight="700" fill="#111" text-anchor="start">How AWS decides (in this order)</text>
+<rect x="790" y="604" width="300" height="46" rx="8" fill="#f4f5f7" stroke="#c5cad3" stroke-width="1.5"/>
+<text x="940" y="632" font-size="13" font-weight="700" fill="#222" text-anchor="middle">1. Does any statement say Deny?</text>
+<path d="M1092 627 H1188" fill="none" stroke="#d64545" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="1140" y="619" font-size="12" font-weight="700" fill="#d64545" text-anchor="middle">yes</text>
+<rect x="1190" y="607" width="170" height="40" rx="20" fill="#fdecec" stroke="#d64545" stroke-width="1.5"/>
+<text x="1275" y="632" font-size="14" font-weight="700" fill="#d64545" text-anchor="middle">DENY</text>
+<path d="M940 652 H940 V674" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="950" y="668" font-size="12" font-weight="700" fill="#555" text-anchor="start">no</text>
+<rect x="790" y="676" width="300" height="46" rx="8" fill="#f4f5f7" stroke="#c5cad3" stroke-width="1.5"/>
+<text x="940" y="704" font-size="13" font-weight="700" fill="#222" text-anchor="middle">2. Does any statement Allow it?</text>
+<path d="M1092 699 H1188" fill="none" stroke="#2e9d5b" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="1140" y="691" font-size="12" font-weight="700" fill="#2e9d5b" text-anchor="middle">yes</text>
+<rect x="1190" y="679" width="170" height="40" rx="20" fill="#e9f7ef" stroke="#2e9d5b" stroke-width="1.5"/>
+<text x="1275" y="704" font-size="14" font-weight="700" fill="#2e9d5b" text-anchor="middle">ALLOW</text>
+<path d="M940 724 H940 V746" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="950" y="740" font-size="12" font-weight="700" fill="#555" text-anchor="start">no</text>
+<rect x="790" y="748" width="300" height="40" rx="20" fill="#fdecec" stroke="#d64545" stroke-width="1.5"/>
+<text x="940" y="773" font-size="13" font-weight="700" fill="#d64545" text-anchor="middle">DENY: everything starts denied</text>
+</svg>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookShelfShare</title>
+  <meta name="description" content="Lend the books on your shelf to people nearby.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">📚</span>
+        <div>
+          <h1>BookShelfShare</h1>
+          <p class="tagline">Lend the books on your shelf. Borrow from your neighbours.</p>
+        </div>
+      </div>
+      <button id="open-add" class="btn btn-primary">+ Share a book</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="search-form" class="search" role="search">
+      <input id="search" type="search" placeholder="Search by title or author" aria-label="Search books">
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <section id="books" class="grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Share a book -->
+  <dialog id="add-dialog">
+    <form id="add-form" method="dialog" class="card-form">
+      <h2>Share a book</h2>
+      <label>Title <input name="title" required maxlength="200"></label>
+      <label>Author <input name="author" required maxlength="200"></label>
+      <label>Your name <input name="owner_name" required maxlength="100"></label>
+      <label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <label>Cover photo (optional) <input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <p class="form-error" id="add-error"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Share</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Request to borrow -->
+  <dialog id="request-dialog">
+    <form id="request-form" method="dialog" class="card-form">
+      <h2>Borrow <span id="request-title"></span></h2>
+      <label>Your name <input name="borrower_name" required maxlength="100"></label>
+      <label>Message to the owner <textarea name="message" rows="3" maxlength="500"></textarea></label>
+      <p class="form-error" id="request-error"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Send request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="book-card">
+    <article class="book">
+      <div class="cover"></div>
+      <div class="book-body">
+        <h3 class="book-title"></h3>
+        <p class="book-author"></p>
+        <p class="book-desc"></p>
+        <p class="book-meta"></p>
+        <button class="btn btn-small borrow">Request to borrow</button>
+      </div>
+    </article>
+  </template>
+
+  <footer class="site-footer wrap">
+    <span id="served-by"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

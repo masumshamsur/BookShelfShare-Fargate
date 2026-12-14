@@ -1,0 +1,55 @@
+# Runs the whole app on your laptop. LOCAL DEVELOPMENT ONLY: this file is not used on AWS.
+# (The Dockerfile IS used on AWS: the same image runs on ECS Fargate.)
+#
+#   docker compose up --build      start db + api, open http://localhost:3000
+#   docker compose up -d db        start only the database (for "npm run dev")
+#   docker compose down            stop (data is kept)
+#   docker compose down -v         stop and delete the data
+#
+#   Laptop (this file)            AWS (Terraform)
+#   db  -> postgres:16 image      RDS PostgreSQL
+#   api -> app/backend/Dockerfile same image, pushed to ECR, run by ECS Fargate
+#   frontend -> served by api     S3 + CloudFront
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bookshelf
+      POSTGRES_USER: bookshelf
+      POSTGRES_PASSWORD: bookshelf
+    ports:
+      - "5432:5432" # so "npm run dev" on your laptop can reach it too
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookshelf -d bookshelf"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./app/backend # folder sent to Docker; COPY paths in the Dockerfile start here
+      dockerfile: Dockerfile # app/backend/Dockerfile (this is the default name, written out for clarity)
+    # No "platform:" here: locally Docker builds for your own CPU, which is fastest.
+    # For AWS, scripts/push-image.sh builds for the platform Fargate runs (linux/amd64).
+    environment:
+      PORT: 3000
+      DB_HOST: db # the service name above is the hostname inside the Compose network
+      DB_NAME: bookshelf
+      DB_USER: bookshelf # on AWS, ECS injects DB_USER / DB_PASSWORD from Secrets Manager
+      DB_PASSWORD: bookshelf
+      DB_SSL: "false"
+      SERVE_FRONTEND: /frontend
+      COVERS_BUCKET: "" # cover uploads need the real S3 bucket
+    volumes:
+      - ./app/frontend:/frontend:ro # edit the frontend and just refresh the browser
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy # wait until Postgres accepts connections
+
+volumes:
+  db-data:

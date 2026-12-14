@@ -1,0 +1,30 @@
+# Copy to terraform.tfvars (that file is git-ignored) and fill in your values.
+
+project  = "bookshelf-ecs"
+region   = "us-east-1"
+vpc_cidr = "10.0.0.0/16"
+
+# Phase 2
+db_multi_az = false
+
+# Phase 4
+image_tag                 = "v1"     # the tag you push by hand in Phase 3
+cpu_architecture          = "X86_64" # or "ARM64" (then push with --platform linux/arm64)
+task_cpu                  = 256
+task_memory               = 512
+service_min               = 2
+service_desired           = 2
+service_max               = 4
+enable_container_insights = true
+
+# Phase 5
+enable_waf       = true
+domain_name      = "" # e.g. "books.example.com" (optional)
+hosted_zone_name = "" # e.g. "example.com"       (optional)
+
+# Phase 6
+alert_email = "you@example.com"
+
+# Phase 7
+github_repo                 = "your-github-username/BookShelfShare-Fargate"
+create_github_oidc_provider = false
