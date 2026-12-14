@@ -58,7 +58,7 @@ aws ecs describe-tasks --cluster bookshelf-ecs-cluster --tasks $(aws ecs list-ta
 | Cover upload fails: **403** | Task role lacks `s3:PutObject` on `covers/*`, or the presigned URL expired (5 min) | Check `UploadBookCovers` in `modules/app/iam.tf` |
 | Requests get **403** from WAF | Rate limit (300/5 min per IP) or a managed rule matched | WAF console → Web ACL → *Sampled requests* shows which rule |
 | No alarm emails | Subscription not confirmed | Confirm the email, or check SNS → Subscriptions status |
-| GitHub: `Not authorized to perform sts:AssumeRoleWithWebIdentity` | Repo/branch doesn't match the trust policy, or wrong `AWS_ROLE_ARN` | Check `github_repo` in tfvars (exact `owner/name`, case-sensitive) |
+| GitHub: `Not authorized to perform sts:AssumeRoleWithWebIdentity` | Repo/branch doesn't match the trust policy, or wrong `AWS_ROLE_ARN` | Check `github_repo` in tfvars (exact `owner/name`, case-sensitive). To see what GitHub sends: `gh api repos/<owner>/<repo>/actions/oidc/customization/sub` (`use_immutable_subject: true` means the `owner@id/name@id` form) |
 | GitHub: `Could not load credentials` | Workflow is missing `id-token: write` | Keep the `permissions:` block in `deploy.yml` |
 | GitHub: `not authorized to perform: iam:PassRole` | The deploy role may not hand one of the task roles to ECS | Check `HandTheTwoTaskRolesToEcs` in `modules/cicd/main.tf` lists both role ARNs |
 | GitHub: `not authorized to perform: ecr:…` | ECR push permissions, or the wrong `ECR_REPOSITORY_URL` variable | Compare the variable with `terraform output ecr_repository_url` |

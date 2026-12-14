@@ -134,7 +134,7 @@ AWS's managed `AmazonECSTaskExecutionRolePolicy` would also work, but it allows 
 
 **How (OIDC federation):**
 1. AWS is told to trust tokens signed by GitHub (the **OIDC provider**, one per account).
-2. Role `bookshelf-ecs-github-deploy` has a **trust policy**: only tokens for `repo:<you>/BookShelfShare-Fargate:ref:refs/heads/main`.
+2. Role `bookshelf-ecs-github-deploy` has a **trust policy**: only tokens for `repo:<you>/BookShelfShare-Fargate:ref:refs/heads/main` (newer repos send `repo:<you>@<id>/BookShelfShare-Fargate@<id>:ref:refs/heads/main`, so both forms are allowed).
 3. On each run, GitHub gives the job a signed token. STS checks it against the trust policy and returns **1-hour keys**.
 4. The **permission policy** allows exactly the deploy steps:
    - ECR: login token + push actions on **our** repository

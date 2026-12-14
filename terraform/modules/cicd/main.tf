@@ -43,7 +43,15 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      # GitHub sends the repo in one of two formats, so both are allowed:
+      #   classic:   repo:owner/name:ref:refs/heads/main
+      #   immutable: repo:owner@<owner-id>/name@<repo-id>:ref:refs/heads/main
+      #   (newer repos; the IDs stay the same even if the repo is renamed)
+      # Either way: only this repo's main branch.
+      values = [
+        "repo:${var.github_repo}:ref:refs/heads/main",
+        "repo:${split("/", var.github_repo)[0]}@*/${split("/", var.github_repo)[1]}@*:ref:refs/heads/main",
+      ]
     }
   }
 }
