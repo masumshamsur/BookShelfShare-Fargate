@@ -4,6 +4,10 @@
 
 People share the books on their shelf; neighbours browse, search and request to borrow them.
 
+![BookShelfShare app running on AWS: a shared book with its cover, and the Share a book form](docs/images/app.png)
+
+_The live app, served through CloudFront: a shared book with its cover photo (stored in S3) and the **Share a book** form. The footer shows which Fargate task answered._
+
 ![Architecture](docs/architecture.svg)
 
 ## Architecture at a glance
@@ -97,7 +101,7 @@ This starts PostgreSQL (`postgres:16`) and the API (built from [`app/backend/Doc
 
 ## Screenshots
 
-_Add after Phase 8: ECS service with running tasks, target group health (IP targets), ECR images, website, CloudWatch dashboard, GitHub Actions run, circuit breaker rollback._
+_The app itself is shown at the top. Add after Phase 8: ECS service with running tasks, target group health (IP targets), ECR images, CloudWatch dashboard, GitHub Actions run, circuit breaker rollback._
 
 ## What I learned
 
